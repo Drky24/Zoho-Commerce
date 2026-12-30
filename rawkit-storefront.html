@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RAWKIT — Sportswear, outdoor gear and gadgets</title>
+<meta name="description" content="Running, training and trail apparel, outdoor equipment and sport gadgets. Fit finder on every size, free delivery over ₹2,999 and 30-day returns.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,600;62..100,800;62..100,900&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#111111;--ink-2:#707072;--line:#E5E5E5;--soft:#F5F5F5;--tile:#F6F6F6;--paper:#FFFFFF;
+  --sale:#D30005;--ok:#007D48;--focus:#1151FF;
+  --f-display:'Archivo','Arial Narrow',system-ui,sans-serif;
+  --f-body:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --r-pill:999px;--r-md:12px;--ease:cubic-bezier(.2,.7,.2,1);
+  --maxw:1440px;--gutter:clamp(16px,3.2vw,48px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--f-body);font-size:16px;line-height:1.5;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,h4{margin:0;font-weight:600;line-height:1.15}
+p{margin:0 0 1em;max-width:62ch}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--gutter)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:var(--r-pill);z-index:999}
+.skip:focus{top:12px}
+.i{width:24px;height:24px;flex:none}
+[data-ic]{display:inline-grid;place-items:center}
+.muted{color:var(--ink-2)}
+
+/* type */
+.display{font-family:var(--f-display);font-stretch:68%;font-weight:900;text-transform:uppercase;line-height:.88;letter-spacing:-.005em}
+.h-xl{font-size:clamp(3rem,9vw,8.5rem)}
+.h-lg{font-size:clamp(2.2rem,5vw,4.4rem)}
+.h-md{font-size:clamp(1.5rem,2.4vw,2rem);font-weight:600;letter-spacing:-.01em}
+.h-sm{font-size:1.25rem;font-weight:600}
+.lead{font-size:1.125rem;color:var(--ink)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:var(--r-pill);background:var(--ink);color:#fff;font-weight:600;font-size:1rem;white-space:nowrap;transition:background .2s,color .2s,border-color .2s,opacity .2s}
+.btn:hover{background:#3a3a3a}
+.btn-light{background:#fff;color:var(--ink)}
+.btn-light:hover{background:#e8e8e8}
+.btn-line{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px #CACACB}
+.btn-line:hover{box-shadow:inset 0 0 0 1.5px var(--ink);background:#fff}
+.btn-lg{min-height:60px;font-size:1.05rem}
+.btn-sm{min-height:36px;padding:0 16px;font-size:.9rem}
+.btn-block{width:100%}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.icon-btn{position:relative;display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;transition:background .15s}
+.icon-btn:hover{background:var(--soft)}
+.badge-n{position:absolute;top:6px;right:4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--ink);color:#fff;font-size:.7rem;font-weight:700;display:grid;place-items:center}
+.badge-n[data-n="0"]{display:none}
+.tlink{text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.tlink:hover{color:var(--ink-2)}
+
+/* ===== PROMO BAR ===== */
+.promo{background:var(--soft);text-align:center;font-size:.875rem;font-weight:500;min-height:40px;display:grid;place-items:center;padding:8px var(--gutter)}
+.promo a{text-decoration:underline;text-underline-offset:2px;margin-left:6px}
+.promo span{transition:opacity .4s}
+
+/* ===== HEADER ===== */
+.hdr{position:sticky;top:0;z-index:60;background:#fff;transition:transform .3s var(--ease)}
+.hdr.hide{transform:translateY(-100%)}
+.hdr-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:64px;gap:16px}
+.icon-btn{flex:none}
+.logo{font-family:var(--f-display);font-stretch:70%;font-weight:900;font-size:1.75rem;letter-spacing:.01em;line-height:1;display:inline-flex;align-items:center;gap:8px}
+.logo svg{width:28px;height:28px}
+.nav{display:flex;justify-content:center;gap:2px;height:100%}
+.nav-item{display:flex;align-items:center;height:100%;padding:0 14px;font-weight:600;font-size:1rem;position:relative}
+.nav-item::after{content:"";position:absolute;left:14px;right:14px;bottom:12px;height:2px;background:var(--ink);transform:scaleX(0);transition:transform .2s var(--ease)}
+.nav-item:hover::after,.nav-item[aria-expanded="true"]::after{transform:scaleX(1)}
+.nav-item.sale{color:var(--sale)}
+.hdr-right{display:flex;justify-content:flex-end;align-items:center;gap:6px}
+.search{position:relative}
+.search input{width:180px;height:40px;border-radius:var(--r-pill);border:0;background:var(--soft);padding:0 16px 0 44px;transition:width .3s var(--ease),background .2s}
+.search input:focus{outline:none;width:260px;background:#ebebeb}
+.search .s-ic{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;display:grid;place-items:center;pointer-events:none}
+.search .s-ic svg{width:22px;height:22px}
+.suggest{position:absolute;right:0;top:calc(100% + 10px);width:min(420px,92vw);background:#fff;border-radius:16px;box-shadow:0 16px 48px rgba(0,0,0,.14);padding:10px;display:none;z-index:70;max-height:72vh;overflow:auto}
+.suggest.open{display:block}
+.suggest h6{margin:8px 10px 6px;font-size:.8rem;font-weight:600;color:var(--ink-2)}
+.sg{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:8px 10px;border-radius:10px}
+.sg:hover,.sg.act{background:var(--soft)}
+.sg .mini{width:52px;height:52px;border-radius:8px;background:var(--tile);display:grid;place-items:center}
+.sg .mini svg{width:80%}
+.sg b{display:block;font-weight:600;line-height:1.25}
+.sg small{color:var(--ink-2)}
+.menu-btn{display:none}
+.m-search{display:none}
+
+/* mega */
+.mega{position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid var(--line);box-shadow:0 24px 30px -24px rgba(0,0,0,.18);display:none}
+.mega.open{display:block;animation:fadein .18s ease}
+@keyframes fadein{from{opacity:0}}
+.mega-in{display:grid;grid-template-columns:repeat(3,minmax(0,200px)) 1fr;gap:48px;padding:36px 0 44px;justify-content:center}
+.mega-col h4{font-size:1rem;font-weight:600;margin-bottom:14px}
+.mega-col a{display:block;padding:5px 0;color:var(--ink-2);font-weight:500}
+.mega-col a:hover{color:var(--ink)}
+.mega-feat{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:520px;justify-self:end}
+.mega-feat a{display:block}
+.mega-feat .mf-art{aspect-ratio:1;border-radius:4px;background:var(--tile);display:grid;place-items:center;margin-bottom:10px}
+.mega-feat .mf-art svg{width:70%}
+.mega-feat b{font-weight:600}
+
+/* mobile nav (drill-down) */
+.scrim{position:fixed;inset:0;background:rgba(17,17,17,.4);z-index:80;opacity:0;visibility:hidden;transition:opacity .25s}
+.scrim.open{opacity:1;visibility:visible}
+.mnav{position:fixed;top:0;right:0;bottom:0;width:min(420px,100vw);background:#fff;z-index:90;transform:translateX(100%);transition:transform .35s var(--ease);overflow:hidden}
+.mnav.open{transform:none}
+.mpanel{position:absolute;inset:0;overflow:auto;padding:16px 28px 40px;background:#fff;transition:transform .35s var(--ease)}
+.mpanel.sub{transform:translateX(100%)}
+.mpanel.sub.on{transform:none}
+.mpanel.root.away{transform:translateX(-30%)}
+.mtop{display:flex;justify-content:space-between;align-items:center;height:52px;margin-bottom:18px}
+.mlink{display:flex;justify-content:space-between;align-items:center;width:100%;padding:12px 0;font-size:1.5rem;font-weight:600;text-align:left}
+.mlink svg{width:22px;height:22px}
+.msub h3{font-size:1.5rem;margin:0 0 18px}
+.msub h5{font-size:1rem;font-weight:600;margin:22px 0 6px}
+.msub a{display:block;padding:8px 0;font-size:1.1rem;color:var(--ink-2)}
+.mfoot{margin-top:34px;padding-top:24px;border-top:1px solid var(--line)}
+.mfoot p{color:var(--ink-2);font-size:1.05rem}
+.mfoot .btns{display:flex;gap:10px}
+
+/* ===== HOME ===== */
+.hero{padding:0 0 64px}
+.hero-media{display:block;position:relative;background:#E9E7E3;height:min(76vh,760px);min-height:420px;overflow:hidden}
+.hero-media .h-art{position:absolute;inset:0;display:grid;place-items:center}
+.hero-media .h-art .p{position:absolute;filter:drop-shadow(0 30px 40px rgba(0,0,0,.18))}
+.hero-media .h-art .a1{width:min(46vw,620px);left:14%;top:8%}
+.hero-media .h-art .a2{width:min(30vw,420px);right:10%;bottom:6%;transform:rotate(-8deg)}
+.hero-media .h-tag{position:absolute;left:var(--gutter);bottom:24px;background:#fff;border-radius:var(--r-pill);padding:8px 16px;font-size:.9rem;font-weight:600}
+.hero-copy{text-align:center;padding-top:44px}
+.hero-copy .eyebrow{font-weight:600;margin-bottom:8px}
+.hero-copy p{margin:18px auto 26px;font-size:1.1rem}
+.hero-ctas{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.sec{padding:56px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:24px}
+.rail-nav{display:flex;gap:10px;align-items:center}
+.circ{width:48px;height:48px;border-radius:50%;background:var(--soft);display:grid;place-items:center;transition:background .2s}
+.circ:hover{background:#e2e2e2}
+.circ[disabled]{opacity:.35;pointer-events:none}
+.circ svg{width:20px;height:20px}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3*12px)/4);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{scroll-snap-align:start}
+.sport{display:block}
+.sport .sp-art{aspect-ratio:4/5;background:var(--tile);display:grid;place-items:center;overflow:hidden;margin-bottom:14px}
+.sport .sp-art svg{width:62%;transition:transform .5s var(--ease)}
+.sport:hover .sp-art svg{transform:scale(1.04)}
+.sport b{font-size:1.25rem;font-weight:600}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.panel{position:relative;display:block;overflow:hidden}
+.panel .pa{aspect-ratio:3/4;background:var(--tile);display:grid;place-items:center}
+.panel .pa svg{width:64%;transition:transform .5s var(--ease)}
+.panel:hover .pa svg{transform:scale(1.04)}
+.panel .pc{position:absolute;left:28px;bottom:28px;right:28px}
+.panel .pc span{display:block;font-weight:600;margin-bottom:12px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.split .sm{background:var(--tile);aspect-ratio:1;display:grid;place-items:center;position:relative}
+.split .sm svg{width:60%}
+.split .sc{display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,5vw,72px);background:var(--soft)}
+.finder{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:56px;align-items:start}
+.f-step{margin-bottom:28px}
+.f-step h4{font-size:1rem;font-weight:600;margin-bottom:12px}
+.f-step h4 small{color:var(--ink-2);font-weight:500;margin-left:6px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{min-height:40px;padding:0 18px;border-radius:var(--r-pill);box-shadow:inset 0 0 0 1.5px #CACACB;font-weight:500;transition:box-shadow .15s,background .15s,color .15s;display:inline-flex;align-items:center}
+.pill:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.pill[aria-pressed="true"],.pill.on{background:var(--ink);color:#fff;box-shadow:none}
+.f-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.f-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:16px}
+.brands{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.brands a{font-family:var(--f-display);font-weight:800;font-size:1.4rem;color:#9E9EA0;transition:color .2s}
+.brands a:hover{color:var(--ink)}
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.quote blockquote{margin:0 0 14px;font-size:1.25rem;font-weight:500;line-height:1.4}
+.quote figcaption{color:var(--ink-2);font-size:.95rem}
+.member{background:var(--soft);padding:clamp(40px,6vw,80px) 0;text-align:center}
+.member form{display:flex;gap:10px;max-width:520px;margin:24px auto 0}
+.member input{flex:1;min-width:0;height:52px;border-radius:var(--r-pill);border:1.5px solid #CACACB;padding:0 22px;background:#fff}
+.member input:focus{outline:none;border-color:var(--ink)}
+
+/* ===== PRODUCT CARD ===== */
+.card{position:relative;display:flex;flex-direction:column}
+.card .media{position:relative}
+.card .art{display:grid;place-items:center;aspect-ratio:1/1;background:var(--tile);overflow:hidden}
+.card .art svg.p{width:72%;transition:transform .5s var(--ease)}
+.card:hover .art svg.p{transform:scale(1.04)}
+.card .fav{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;opacity:0;transition:opacity .2s}
+.card:hover .fav,.card .fav[aria-pressed="true"],.card .fav:focus-visible{opacity:1}
+.card .fav svg{width:20px;height:20px}
+.card .quick{position:absolute;left:12px;right:12px;bottom:12px;opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s}
+.card:hover .quick,.card:focus-within .quick{opacity:1;transform:none}
+.card .body{padding:14px 0 0}
+.card .flag{display:block;color:#9E3500;font-weight:600;font-size:.95rem;margin-bottom:2px}
+.card .flag.sale{color:var(--sale)}
+.card .name{display:block;font-weight:600;line-height:1.35}
+.card .cat{display:block;color:var(--ink-2)}
+.card .cols{display:block;color:var(--ink-2);margin-bottom:8px}
+.card .sws{display:none;gap:6px;margin:6px 0 8px}
+.card:hover .sws{display:flex}
+.card:hover .cols{display:none}
+.sw{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);position:relative}
+.sw.on::after{content:"";position:absolute;inset:-4px;border-radius:50%;box-shadow:0 0 0 1.5px var(--ink)}
+.price-row{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-weight:600}
+.price-row .mrp{color:var(--ink-2);text-decoration:line-through;font-weight:500}
+.price-row .off{color:var(--ok);font-weight:600}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 12px}
+.pgrid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+/* ===== LISTING ===== */
+.list-top{position:sticky;top:64px;z-index:20;background:#fff;transition:top .3s var(--ease)}
+.hdr.hide~main .list-top{top:0}
+.list-top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:76px}
+.list-top h1{font-size:1.5rem;font-weight:600}
+.list-top h1 small{color:var(--ink-2);font-weight:500}
+.lt-actions{display:flex;align-items:center;gap:22px}
+.lt-btn{display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:1rem}
+.lt-btn svg{width:22px;height:22px}
+.sortwrap{position:relative}
+.sortwrap select{appearance:none;-webkit-appearance:none;border:0;background:transparent;font-weight:500;padding:8px 28px 8px 0;cursor:pointer}
+.sortwrap svg{position:absolute;right:0;top:50%;transform:translateY(-50%);width:18px;height:18px;pointer-events:none}
+.subcats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 0 18px}
+.subcats::-webkit-scrollbar{display:none}
+.subcats .pill{flex:none}
+.shop{display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px;padding-bottom:96px;transition:grid-template-columns .3s var(--ease)}
+.shop.nofilters{grid-template-columns:0 minmax(0,1fr);gap:0}
+.shop.nofilters .filters{opacity:0;visibility:hidden}
+.filters{position:sticky;top:150px;max-height:calc(100vh - 170px);overflow:auto;scrollbar-width:thin;padding-right:8px;transition:opacity .2s}
+.fl-cats a{display:block;padding:6px 0;font-weight:500}
+.fl-cats a.on{font-weight:700}
+.fg{border-top:1px solid var(--line)}
+.fg summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:16px 0;font-weight:600;cursor:pointer}
+.fg summary::-webkit-details-marker{display:none}
+.fg summary svg{width:20px;height:20px;transition:transform .2s}
+.fg[open] summary svg{transform:rotate(180deg)}
+.fg summary small{color:var(--ink-2);font-weight:500;margin-left:6px}
+.fb{padding-bottom:18px}
+.fopt{display:flex;align-items:center;gap:10px;padding:6px 0;cursor:pointer;font-weight:500}
+.fopt input{width:20px;height:20px;accent-color:var(--ink);flex:none;margin:0}
+.fopt .n{margin-left:auto;color:var(--ink-2);font-size:.9rem}
+.size-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.size-btn{min-height:44px;border-radius:6px;box-shadow:inset 0 0 0 1px #CACACB;font-weight:500;font-size:.9rem}
+.size-btn:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.size-btn[aria-pressed="true"]{box-shadow:inset 0 0 0 1.5px var(--ink);font-weight:700}
+.col-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px}
+.col-opt{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.8rem;font-weight:500;text-align:center}
+.col-opt .sw{width:28px;height:28px}
+.col-opt[aria-pressed="true"] .sw::after{content:"";position:absolute;inset:-4px;border-radius:50%;box-shadow:0 0 0 1.5px var(--ink)}
+.range-row{display:flex;gap:8px;align-items:center}
+.range-row input{width:100%;min-height:44px;border:1px solid #CACACB;border-radius:8px;padding:0 10px}
+.active-f{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.active-f button{display:inline-flex;gap:6px;align-items:center;min-height:36px;padding:0 14px;border-radius:var(--r-pill);background:var(--soft);font-weight:500;font-size:.9rem}
+.active-f button:hover{background:#e6e6e6}
+.active-f svg{width:16px;height:16px}
+.empty{text-align:center;padding:72px 20px}
+.empty h3{font-size:1.5rem;margin-bottom:8px}
+.more{text-align:center;margin-top:48px}
+.more .bar{height:2px;background:var(--line);max-width:220px;margin:12px auto 20px}
+.more .bar span{display:block;height:100%;background:var(--ink)}
+.f-sheet-foot{display:none}
+.lt-mobile{display:none!important}
+
+/* ===== PDP ===== */
+.pdp{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:48px;padding:28px 0 64px;align-items:start}
+.gal{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;position:sticky;top:96px}
+.thumbs{display:flex;flex-direction:column;gap:8px}
+.thumbs button{width:72px;height:72px;border-radius:6px;background:var(--tile);display:grid;place-items:center;overflow:hidden;opacity:.6;transition:opacity .15s}
+.thumbs button:hover,.thumbs button[aria-pressed="true"]{opacity:1}
+.thumbs button[aria-pressed="true"]{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.thumbs svg{width:78%}
+.stage{position:relative;background:var(--tile);border-radius:8px;aspect-ratio:1/1;max-height:calc(100vh - 140px);display:grid;place-items:center;overflow:hidden;cursor:zoom-in;margin:0 auto;width:100%}
+.stage svg.p{width:70%;transition:transform .35s var(--ease)}
+.stage.zoom{cursor:zoom-out}
+.stage.zoom svg.p{transform:scale(1.7)}
+.stage .g-nav{position:absolute;right:16px;bottom:16px;display:flex;gap:8px}
+.stage .g-nav .circ{background:#fff}
+.stage .rating-chip{position:absolute;left:16px;top:16px;background:#fff;border-radius:var(--r-pill);padding:6px 12px;font-size:.85rem;font-weight:600;display:flex;gap:6px;align-items:center}
+.stage .rating-chip svg{width:14px;height:14px}
+.pdp-info .flag{color:#9E3500;font-weight:600;margin-bottom:4px}
+.pdp-info h1{font-size:1.75rem;font-weight:600;line-height:1.2}
+.pdp-info .cat{color:var(--ink-2);margin:2px 0 16px;font-weight:500}
+.pdp-price{display:flex;gap:12px;align-items:baseline;font-size:1.15rem;font-weight:600;flex-wrap:wrap}
+.pdp-price .mrp{color:var(--ink-2);text-decoration:line-through;font-weight:500}
+.pdp-price .off{color:var(--ok)}
+.tax{color:var(--ink-2);font-size:.9rem;margin-top:2px}
+.colrow{display:flex;gap:8px;margin:24px 0 8px;flex-wrap:wrap}
+.colrow button{width:70px;height:70px;border-radius:6px;background:var(--tile);display:grid;place-items:center;transition:box-shadow .15s}
+.colrow button svg{width:80%}
+.colrow button[aria-pressed="true"]{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.colname{color:var(--ink-2);font-weight:500;font-size:.95rem}
+.size-head{display:flex;justify-content:space-between;align-items:center;margin:28px 0 12px;font-weight:600}
+.size-head .tlink{display:inline-flex;gap:6px;align-items:center;color:var(--ink-2)}
+.size-head .tlink svg{width:18px;height:18px}
+.sizes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sz{min-height:52px;border-radius:6px;box-shadow:inset 0 0 0 1px var(--line);font-weight:500;background:#fff;transition:box-shadow .15s;position:relative}
+.sz:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.sz[aria-pressed="true"]{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.sz.out{color:#B3B3B3;background:var(--soft);box-shadow:none}
+.sz.low::after{content:"Few left";position:absolute;left:0;right:0;bottom:3px;font-size:.62rem;font-weight:600;color:#9E3500}
+.sizes.err .sz:not(.out){box-shadow:inset 0 0 0 1px var(--sale)}
+.sz-note{font-size:.92rem;font-weight:500;margin-top:10px;min-height:1.4em}
+.sz-note.err{color:var(--sale)}
+.fit-line{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;color:var(--ink-2);font-size:.92rem;margin-top:4px}
+.fit-line svg{width:18px;height:18px}
+.buybox{display:grid;gap:10px;margin-top:22px}
+.del{margin-top:28px;padding:20px;border-radius:12px;background:var(--soft)}
+.del b{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.del b svg{width:20px;height:20px}
+.pin{display:flex;gap:8px}
+.pin input{flex:1;min-width:0;height:44px;border-radius:var(--r-pill);border:1px solid #CACACB;padding:0 16px;background:#fff}
+.pin input:focus{outline:none;border-color:var(--ink)}
+.pin-out{font-size:.92rem;margin-top:10px}
+.desc{margin-top:28px;font-size:1.02rem}
+.desc ul{padding-left:20px;margin:10px 0 0}
+.acc{border-top:1px solid var(--line);margin-top:32px}
+.acc details{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-size:1.2rem;font-weight:600;cursor:pointer}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary svg{width:22px;height:22px;transition:transform .2s}
+.acc details[open] summary svg{transform:rotate(180deg)}
+.acc .ab{padding-bottom:24px}
+.acc .stars-in{display:inline-flex;gap:2px;margin-left:10px;vertical-align:-3px}
+.acc .stars-in svg{width:16px;height:16px}
+.spec{width:100%;border-collapse:collapse}
+.spec th,.spec td{text-align:left;padding:10px 0;border-bottom:1px solid var(--line);vertical-align:top;font-size:.95rem}
+.spec th{width:44%;font-weight:500;color:var(--ink-2)}
+.rv-sum{display:flex;gap:28px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.rv-big{font-size:2.6rem;font-weight:600;line-height:1}
+.bars div{display:grid;grid-template-columns:26px 160px 36px;gap:10px;align-items:center;font-size:.85rem}
+.bars i{display:block;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bars i span{display:block;height:100%;background:var(--ink)}
+.fitbar{position:relative;height:6px;border-radius:3px;background:var(--line);margin:12px 0 6px}
+.fitbar span{position:absolute;top:-5px;width:16px;height:16px;border-radius:50%;background:var(--ink)}
+.fitlbl{display:flex;justify-content:space-between;font-size:.82rem;color:var(--ink-2)}
+.revi{padding:18px 0;border-top:1px solid var(--line)}
+.revi .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:600}
+.revi small{color:var(--ink-2)}
+.kit{background:var(--soft);border-radius:16px;padding:clamp(24px,4vw,44px);margin-bottom:64px}
+.kit-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 300px;gap:16px;margin-top:22px}
+.kit-item{background:#fff;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.kit-item .ka{aspect-ratio:1;border-radius:8px;background:var(--tile);display:grid;place-items:center;margin-bottom:6px}
+.kit-item .ka svg{width:66%}
+.kit-item label{display:flex;gap:8px;align-items:center;font-weight:500;font-size:.92rem;margin-top:auto;padding-top:6px;cursor:pointer}
+.kit-item input{width:20px;height:20px;accent-color:var(--ink);margin:0}
+.kit-total{background:#fff;border-radius:12px;padding:20px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.kit-total .big{font-size:1.6rem;font-weight:600}
+.kit-total .mrp{color:var(--ink-2);text-decoration:line-through}
+.kit-total .save{color:var(--ok);font-weight:600}
+.sticky-buy{position:fixed;left:0;right:0;bottom:0;z-index:65;background:#fff;box-shadow:0 -1px 0 var(--line),0 -10px 30px rgba(0,0,0,.06);transform:translateY(110%);visibility:hidden;transition:transform .3s var(--ease),visibility 0s linear .3s;padding-bottom:env(safe-area-inset-bottom)}
+.sticky-buy.show{transform:none;visibility:visible;transition:transform .3s var(--ease),visibility 0s}
+.sticky-buy .wrap{display:flex;gap:16px;align-items:center;min-height:76px}
+.sticky-buy .mini{width:52px;height:52px;border-radius:6px;background:var(--tile);display:grid;place-items:center;flex:none}
+.sticky-buy .mini svg{width:80%}
+.sticky-buy .nm{flex:1;min-width:0}
+.sticky-buy .nm b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sticky-buy .nm small{color:var(--ink-2)}
+.recent-h{margin-bottom:20px}
+
+/* ===== ABOUT ===== */
+.ab-hero{padding:clamp(56px,9vw,140px) 0 clamp(40px,6vw,80px);text-align:center}
+.ab-hero p{margin:24px auto 0;font-size:1.2rem;max-width:56ch}
+.ab-band{background:#E9E7E3;height:min(60vh,600px);display:grid;place-items:center;overflow:hidden;position:relative}
+.ab-band svg.p{width:min(40vw,520px);filter:drop-shadow(0 30px 40px rgba(0,0,0,.16))}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.nums b{display:block;font-family:var(--f-display);font-stretch:68%;font-weight:900;font-size:clamp(2.6rem,5vw,4.4rem);line-height:1;margin-bottom:6px}
+.nums span{color:var(--ink-2)}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rule{background:var(--soft);border-radius:12px;padding:clamp(24px,3vw,40px)}
+.rule h3{font-size:1.4rem;margin-bottom:10px}
+.rule p{color:var(--ink-2);margin:0}
+.tl-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:64px}
+.timeline{display:grid}
+.tl{display:grid;grid-template-columns:96px 1fr;gap:20px;padding:22px 0;border-top:1px solid var(--line)}
+.tl .yr{font-family:var(--f-display);font-stretch:68%;font-weight:900;font-size:2rem;line-height:1}
+.tl h3{font-size:1.15rem;margin-bottom:6px}
+.tl p{color:var(--ink-2);margin:0}
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.mate .face{aspect-ratio:4/5;background:var(--tile);display:grid;place-items:center;margin-bottom:12px}
+.mate .face svg{width:56%}
+.mate b{display:block;font-weight:600}
+.mate span{color:var(--ink-2)}
+.stores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.store{border:1px solid var(--line);border-radius:12px;padding:24px}
+.store h3{font-size:1.25rem;margin-bottom:6px}
+.store p{color:var(--ink-2);margin:0 0 12px}
+.store .open{color:var(--ok);font-weight:600;font-size:.92rem}
+
+/* ===== FOOTER ===== */
+.foot{border-top:1px solid var(--line);padding:48px 0 28px;margin-top:24px}
+.foot-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.foot h5{font-size:1rem;font-weight:600;margin:0 0 14px}
+.foot a{display:block;padding:5px 0;color:var(--ink-2);font-weight:500}
+.foot a:hover{color:var(--ink)}
+.foot-bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:44px;color:var(--ink-2);font-size:.88rem}
+
+/* ===== DRAWER / MODAL / TOAST ===== */
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100vw);background:#fff;z-index:90;transform:translateX(100%);transition:transform .35s var(--ease);display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.dr-head{display:flex;justify-content:space-between;align-items:center;padding:16px 24px}
+.dr-head h3{font-size:1.5rem}
+.dr-body{flex:1;overflow:auto;padding:0 24px}
+.dr-foot{padding:18px 24px calc(18px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.ship-msg{background:var(--soft);border-radius:12px;padding:14px 16px;font-weight:500;font-size:.95rem;margin-bottom:8px}
+.ship-bar{height:4px;border-radius:2px;background:#ddd;margin-top:10px;overflow:hidden}
+.ship-bar span{display:block;height:100%;background:var(--ok);transition:width .3s}
+.cl{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.cl .ca{width:96px;height:96px;border-radius:6px;background:var(--tile);display:grid;place-items:center}
+.cl .ca svg{width:80%}
+.cl .top{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+.cl .meta{color:var(--ink-2);font-size:.95rem}
+.cl .row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.qty{display:inline-flex;align-items:center;border-radius:var(--r-pill);box-shadow:inset 0 0 0 1px #CACACB;height:40px}
+.qty button{width:40px;height:40px;display:grid;place-items:center;font-size:1.15rem}
+.qty span{min-width:22px;text-align:center;font-weight:600}
+.cl .acts{display:flex;gap:16px}
+.cl .acts button{color:var(--ink-2);text-decoration:underline;text-underline-offset:2px;font-size:.92rem}
+.sum{display:flex;justify-content:space-between;margin:6px 0}
+.sum.tot{font-weight:600;font-size:1.1rem;border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.coupon{display:flex;gap:8px;margin-bottom:14px}
+.coupon input{flex:1;min-width:0;height:44px;border-radius:var(--r-pill);border:1px solid #CACACB;padding:0 16px;text-transform:uppercase}
+.coupon input:focus{outline:none;border-color:var(--ink)}
+.ups h4{font-size:1rem;font-weight:600;margin:22px 0 4px}
+.ups .u{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:10px 0}
+.ups .u .ca{width:64px;height:64px;border-radius:6px;background:var(--tile);display:grid;place-items:center}
+.ups .u .ca svg{width:80%}
+.modal-wrap{position:fixed;inset:0;z-index:120;background:rgba(17,17,17,.45);display:grid;place-items:center;padding:16px;animation:fadein .2s ease}
+.modal{background:#fff;border-radius:20px;width:min(860px,100%);max-height:92vh;overflow:auto;position:relative}
+.modal-h{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;position:sticky;top:0;background:#fff;z-index:2}
+.modal-h h3{font-size:1.35rem}
+.modal-b{padding:0 24px 28px}
+.qv-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.qv-art{background:var(--tile);border-radius:8px;aspect-ratio:1;display:grid;place-items:center}
+.qv-art svg{width:72%}
+.sg-table{width:100%;border-collapse:collapse;font-size:.95rem}
+.sg-table th,.sg-table td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--line)}
+.sg-table th{font-weight:600;background:var(--soft)}
+.sg-table tr.hit td{background:#EAF5EE;font-weight:600}
+.fit-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:12px;margin:16px 0;align-items:end}
+.field label{display:block;font-weight:500;font-size:.9rem;margin-bottom:6px}
+.field input,.field select{width:100%;height:48px;border:1px solid #CACACB;border-radius:8px;padding:0 12px;background:#fff}
+.field input:focus,.field select:focus{outline:none;border-color:var(--ink)}
+.fit-out{background:#EAF5EE;border-radius:12px;padding:16px;display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.fit-out.show{display:flex}
+.toasts{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{background:var(--ink);color:#fff;border-radius:var(--r-pill);padding:12px 20px;font-weight:500;max-width:92vw;animation:tin .25s var(--ease);box-shadow:0 10px 30px rgba(0,0,0,.2)}
+@keyframes tin{from{transform:translateY(12px);opacity:0}}
+/* bag preview popover */
+.added{position:fixed;top:72px;right:24px;width:380px;background:#fff;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.18);z-index:95;padding:20px;display:none}
+.added.show{display:block;animation:fadein .2s ease}
+.added .ah{display:flex;gap:8px;align-items:center;font-weight:600;margin-bottom:14px}
+.added .ah svg{width:20px;height:20px;color:var(--ok)}
+.added .ai{display:grid;grid-template-columns:80px 1fr;gap:14px;margin-bottom:16px}
+.added .ai .ca{width:80px;height:80px;border-radius:6px;background:var(--tile);display:grid;place-items:center}
+.added .ai .ca svg{width:80%}
+.added .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width:1200px){
+  .pgrid.four{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .kit-row{grid-template-columns:repeat(3,minmax(0,1fr))}.kit-total{grid-column:1/-1}
+  .mega-in{grid-template-columns:repeat(3,minmax(0,200px)) minmax(0,1fr);gap:32px}
+}
+@media (max-width:1024px){
+  .nav,.hdr-right .search{display:none}
+  .menu-btn{display:inline-grid}
+  .hdr-row{grid-template-columns:1fr auto;height:60px}
+  .m-search{display:block;padding:0 0 12px}
+  .m-search .search input,.m-search .search input:focus{width:100%;height:44px}
+  .m-search .suggest{left:0;right:0;width:auto}
+  .list-top{top:116px}
+  .pdp{grid-template-columns:minmax(0,1fr);gap:24px}
+  .gal{position:static;grid-template-columns:minmax(0,1fr)}
+  .thumbs{flex-direction:row;order:2;overflow-x:auto}
+  .stage{max-height:none}
+  .finder,.tl-grid{grid-template-columns:minmax(0,1fr);gap:32px}
+  .rail{grid-auto-columns:calc((100% - 12px)/2.3)}
+  .quotes{grid-template-columns:minmax(0,1fr);gap:28px}
+  .team{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stores{grid-template-columns:minmax(0,1fr)}
+  .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  /* filters become a full-screen sheet */
+  .shop,.shop.nofilters{grid-template-columns:minmax(0,1fr);gap:0}
+  .filters,.shop.nofilters .filters{position:fixed;inset:0;max-height:none;z-index:95;background:#fff;padding:0 24px 110px;transform:translateY(100%);transition:transform .35s var(--ease);opacity:1;visibility:visible}
+  .filters.open{transform:none}
+  .filters .sheet-head{display:flex}
+  .f-sheet-foot{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:96;gap:10px;padding:14px 24px calc(14px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -1px 0 var(--line);transform:translateY(110%);transition:transform .35s var(--ease)}
+  .f-sheet-foot.show{transform:none}
+  .f-sheet-foot .btn{flex:1}
+  .lt-hide{display:none!important}
+  .lt-mobile{display:inline-flex!important}
+  .added{left:16px;right:16px;width:auto;top:auto;bottom:16px}
+}
+.sheet-head{display:none;justify-content:space-between;align-items:center;height:64px;position:sticky;top:0;background:#fff;z-index:2}
+.sheet-head b{font-size:1.25rem;font-weight:600}
+@media (max-width:640px){
+  .pgrid,.pgrid.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 8px}
+  .card .fav{opacity:1;width:36px;height:36px}
+  .card .quick{display:none}
+  .card .sws{display:none!important}.card .cols{display:block!important}
+  .trio,.split,.rules,.qv-grid{grid-template-columns:minmax(0,1fr)}
+  .panel .pa{aspect-ratio:4/5}
+  .f-results{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .f-results>*:nth-child(3){display:none}
+  .hero-media{height:62vh;min-height:360px}
+  .hero-media .h-art .a1{width:86vw;left:4%;top:6%}
+  .hero-media .h-art .a2{width:52vw;right:4%;bottom:8%}
+  .hero-ctas .btn{flex:1 1 100%}
+  .rail{grid-auto-columns:72%}
+  .sizes{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .kit-row{grid-template-columns:minmax(0,1fr)}
+  .fit-form{grid-template-columns:minmax(0,1fr)}
+  .member form{flex-direction:column}
+  .tl{grid-template-columns:72px 1fr}
+  .brands{justify-content:flex-start;gap:20px 28px}
+  .sticky-buy .nm small{display:none}
+  .list-top h1{font-size:1.2rem}
+  .lt-actions{gap:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a href="#app" class="skip">Skip to content</a>
+<div class="promo" aria-live="polite"><span id="promoText">Free delivery on orders over ₹2,999. <a href="#/shop?new=1">Shop new arrivals</a></span></div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <div class="hdr-row">
+      <a href="#/" class="logo" aria-label="RAWKIT home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26 L16 5 L28 26 Z" fill="#111"/><path d="M11 26 L16 17 L21 26 Z" fill="#fff"/></svg>RAWKIT</a>
+      <nav class="nav" id="nav" aria-label="Main"></nav>
+      <div class="hdr-right">
+        <form class="search" id="searchForm" role="search" autocomplete="off">
+          <span class="s-ic" data-ic="search" aria-hidden="true"></span>
+          <label class="sr-only" for="q">Search</label>
+          <input id="q" type="search" placeholder="Search" aria-controls="suggest">
+          <div class="suggest" id="suggest" role="listbox"></div>
+        </form>
+        <button class="icon-btn" id="wishBtn" aria-label="Favourites"><span data-ic="heart"></span><span class="badge-n" id="wishCount" data-n="0">0</span></button>
+        <button class="icon-btn" id="cartBtn" aria-label="Bag" aria-controls="cart"><span data-ic="bag"></span><span class="badge-n" id="cartCount" data-n="0">0</span></button>
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu" aria-controls="mnav" aria-expanded="false" data-ic="menu"></button>
+      </div>
+    </div>
+    <div class="m-search">
+      <form class="search" id="searchFormM" role="search" autocomplete="off">
+        <span class="s-ic" data-ic="search" aria-hidden="true"></span>
+        <label class="sr-only" for="qm">Search</label>
+        <input id="qm" type="search" placeholder="Search shoes, jackets, headlamps…" aria-controls="suggestM">
+        <div class="suggest" id="suggestM" role="listbox"></div>
+      </form>
+    </div>
+  </div>
+  <div class="mega" id="mega" role="region" aria-label="Category menu"></div>
+</header>
+
+<main id="app" tabindex="-1"></main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><h5>Help</h5><a href="#/about#delivery">Delivery</a><a href="#/about#delivery">Returns</a><a href="#" data-sizeguide="apparel">Size guide</a><a href="#/about">Warranty claims</a><a href="#/about">Contact us</a></div>
+      <div><h5>Shop</h5><a href="#/shop?g=men">Men</a><a href="#/shop?g=women">Women</a><a href="#/shop?cat=gadgets">Gear &amp; gadgets</a><a href="#/shop?cat=camping">Outdoor</a><a href="#/shop?sale=1">Sale</a></div>
+      <div><h5>Company</h5><a href="#/about">About RAWKIT</a><a href="#/about#rules">How we test gear</a><a href="#/about#stores">Find a store</a><a href="#/about">Careers</a></div>
+      <div><h5>Get the Thursday drop email</h5><p class="muted" style="font-size:.95rem">New arrivals and restock alerts for sizes that sold out. One email a week.</p><a href="#member" data-scrollto="member" class="tlink" style="color:var(--ink)">Sign up</a></div>
+    </div>
+    <div class="foot-bot"><span>© <span id="yr"></span> RAWKIT Sports Pvt. Ltd. Design prototype.</span><span>Prices include GST</span></div>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<nav class="mnav" id="mnav" aria-label="Mobile menu" aria-hidden="true"></nav>
+<aside class="drawer" id="cart" aria-label="Bag" aria-hidden="true">
+  <div class="dr-head"><h3>Bag <span id="bagN" class="muted" style="font-weight:500"></span></h3><button class="icon-btn" data-close aria-label="Close bag" data-ic="x"></button></div>
+  <div class="dr-body" id="cartBody"></div>
+  <div class="dr-foot" id="cartFoot"></div>
+</aside>
+<div class="added" id="added" role="status" aria-live="polite"></div>
+<div class="sticky-buy" id="stickyBuy" aria-hidden="true"></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script>
+/* ============================================================
+   RAWKIT prototype — data, icons, product art
+   All state is kept in memory (no browser storage).
+   ============================================================ */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+
+/* ---------- icons (stroke, 24px grid) ---------- */
+const IC={
+ search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/>',
+ bag:'<path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+ heart:'<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
+ heartf:'<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z" fill="currentColor"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.2-6.5 8-6.5s7 2 8 6.5"/>',
+ menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',
+ x:'<path d="M5 5l14 14M19 5 5 19"/>',
+ chev:'<path d="m6 9 6 6 6-6"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="currentColor"/>',
+ truck:'<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+ ret:'<path d="M4 9h11a5 5 0 0 1 0 10H8"/><path d="m8 5-4 4 4 4"/>',
+ shield:'<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+ bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+ cmp:'<path d="M8 3v18M16 3v18M3 8h5M16 16h5"/>',
+ eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ grid:'<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
+ list:'<path d="M4 5h16M4 12h16M4 19h16"/>',
+ filter:'<path d="M3 5h18l-7 8v6l-4 2v-8z"/>',
+ ruler:'<path d="M3 17 17 3l4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/>',
+ pin:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+ drop:'<path d="M12 3s6 7 6 11.5A6 6 0 0 1 6 14.5C6 10 12 3 12 3z"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ batt:'<path d="M3 8h15v8H3zM18 11h3v2h-3"/><path d="M6 11h5v2H6z"/>',
+ leaf:'<path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19 13 11"/>',
+ wind:'<path d="M3 9h11a3 3 0 1 0-3-3M3 15h15a3 3 0 1 1-3 3"/>',
+ check:'<path d="m5 12 4.5 4.5L19 7"/>',
+ arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>'
+};
+const ic=(n,sw=2.6)=>`<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">${IC[n]||''}</svg>`;
+
+/* ---------- product art (flat colour, heavy outline) ---------- */
+function art(type,c='#FF5A1F'){
+ const k='#1a1a1a',w='#fff',S=`stroke="${k}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
+ let s='';
+ switch(type){
+  case 'tee':s=`<path d="M70 40 L95 30 Q100 45 120 45 Q140 45 145 30 L170 40 L192 78 L165 92 L158 80 L158 190 L82 190 L82 80 L75 92 L48 78 Z" fill="${c}" ${S}/><path d="M100 70 h40" ${S}/><circle cx="135" cy="105" r="10" fill="${w}" ${S}/>`;break;
+  case 'jersey':s=`<path d="M78 32 L104 28 Q120 50 136 28 L162 32 L188 82 L160 94 L158 192 L82 192 L80 94 L52 82 Z" fill="${c}" ${S}/><path d="M82 120 L158 108 M82 150 L158 138" stroke="${k}" stroke-width="12"/><text x="120" y="178" text-anchor="middle" font-family="Archivo,Arial Black" font-weight="900" font-size="30" fill="${k}">26</text>`;break;
+  case 'hoodie':s=`<path d="M70 52 Q120 10 170 52 L196 120 L172 128 L166 106 L166 196 L74 196 L74 106 L68 128 L44 120 Z" fill="${c}" ${S}/><path d="M92 50 Q120 92 148 50" fill="${w}" ${S}/><path d="M96 150 h48 v30 h-48 z" fill="none" ${S}/><path d="M112 72 v26 M128 72 v26" ${S}/>`;break;
+  case 'jacket':s=`<path d="M72 40 L102 28 L120 46 L138 28 L168 40 L196 126 L170 134 L164 112 L164 198 L76 198 L76 112 L70 134 L44 126 Z" fill="${c}" ${S}/><path d="M120 46 V198" ${S}/><path d="M86 120 h22 M132 120 h22" ${S}/><path d="M102 28 Q120 18 138 28" fill="none" ${S}/>`;break;
+  case 'shorts':s=`<path d="M62 50 H178 L196 176 L132 186 L120 118 L108 186 L44 176 Z" fill="${c}" ${S}/><path d="M62 72 H178" ${S}/><path d="M50 150 L104 158 M136 158 L190 150" stroke="${w}" stroke-width="8"/>`;break;
+  case 'joggers':s=`<path d="M74 28 H166 L172 196 L134 200 L122 84 L118 84 L106 200 L68 196 Z" fill="${c}" ${S}/><path d="M74 50 H166" ${S}/><path d="M68 178 H106 M134 178 H172" ${S}/>`;break;
+  case 'leggings':s=`<path d="M82 26 H158 L166 202 L136 204 L122 80 L118 80 L104 204 L74 202 Z" fill="${c}" ${S}/><path d="M82 44 H158" ${S}/><path d="M94 60 L86 190 M146 60 L154 190" stroke="${w}" stroke-width="6"/>`;break;
+  case 'bra':s=`<path d="M60 70 L90 40 L104 82 Q120 92 136 82 L150 40 L180 70 L170 150 L70 150 Z" fill="${c}" ${S}/><path d="M74 128 H166" ${S}/><path d="M70 150 H170 V168 H70 Z" fill="${k}"/>`;break;
+  case 'shoe':s=`<path d="M30 150 Q34 104 60 96 L108 84 Q126 100 150 104 L196 118 Q214 126 212 150 Z" fill="${c}" ${S}/><path d="M26 150 H214 Q216 172 196 172 H40 Q24 172 26 150 Z" fill="${w}" ${S}/><path d="M86 100 L96 122 M104 94 L114 116 M122 98 L130 118" ${S}/><path d="M40 172 H200" stroke="${k}" stroke-width="5"/><path d="M150 132 L196 140" stroke="${k}" stroke-width="8"/>`;break;
+  case 'trailshoe':s=`<path d="M28 146 Q30 96 64 90 L112 80 Q128 98 154 102 L198 118 Q214 128 212 146 Z" fill="${c}" ${S}/><path d="M24 146 H216 L210 170 H34 Z" fill="${k}"/><path d="M40 170 l8 10 M70 170 l8 10 M100 170 l8 10 M130 170 l8 10 M160 170 l8 10 M190 170 l8 10" ${S}/><path d="M88 96 L98 118 M106 90 L116 112" stroke="${w}" stroke-width="6"/>`;break;
+  case 'cap':s=`<path d="M60 130 Q60 60 120 60 Q180 60 180 130 Z" fill="${c}" ${S}/><path d="M60 130 H222 Q214 152 180 150 H60 Z" fill="${k}" ${S}/><circle cx="120" cy="58" r="8" fill="${k}"/><path d="M120 62 V128" ${S}/>`;break;
+  case 'socks':s=`<path d="M70 30 H118 V140 Q118 182 82 186 Q46 188 46 160 Q46 140 70 132 Z" fill="${c}" ${S}/><path d="M122 30 H170 V140 Q170 182 134 186" fill="none" ${S}/><path d="M70 54 H118 M122 54 H170" stroke="${k}" stroke-width="8"/>`;break;
+  case 'gloves':s=`<path d="M78 190 V110 L70 72 Q68 62 78 60 Q86 60 88 70 L94 96 V48 Q94 38 104 38 Q114 38 114 48 V92 V40 Q114 30 124 30 Q134 30 134 40 V92 V48 Q134 38 144 38 Q154 38 154 48 V120 Q154 150 140 190 Z" fill="${c}" ${S}/><path d="M78 170 H146" stroke="${k}" stroke-width="10"/>`;break;
+  case 'shades':s=`<path d="M30 90 H210" ${S}/><path d="M42 90 H112 L106 132 Q100 148 76 146 Q48 144 44 122 Z" fill="${c}" ${S}/><path d="M128 90 H198 L196 122 Q192 144 164 146 Q140 148 134 132 Z" fill="${c}" ${S}/><path d="M58 104 L84 104" stroke="${w}" stroke-width="6"/>`;break;
+  case 'pack':s=`<path d="M66 60 Q66 30 120 30 Q174 30 174 60 V196 H66 Z" fill="${c}" ${S}/><path d="M86 112 H154 V170 H86 Z" fill="${w}" ${S}/><path d="M100 30 V18 H140 V30" fill="none" ${S}/><path d="M86 130 H154" ${S}/><path d="M66 90 H174" stroke="${k}" stroke-width="6"/>`;break;
+  case 'hydropack':s=`<path d="M80 40 Q80 26 120 26 Q160 26 160 40 V190 Q120 204 80 190 Z" fill="${c}" ${S}/><path d="M160 80 Q200 90 196 150 Q194 176 176 184" fill="none" ${S}/><circle cx="176" cy="186" r="8" fill="${k}"/><path d="M96 70 H144 M96 100 H144" ${S}/>`;break;
+  case 'bottle':s=`<path d="M98 22 H142 V44 H98 Z" fill="${k}"/><path d="M92 44 H148 Q160 56 160 76 V196 Q160 206 150 206 H90 Q80 206 80 196 V76 Q80 56 92 44 Z" fill="${c}" ${S}/><path d="M80 112 H160 V156 H80 Z" fill="${w}" ${S}/><path d="M142 30 Q172 34 168 64" fill="none" ${S}/>`;break;
+  case 'watch':s=`<path d="M92 20 H148 L142 66 H98 Z M98 174 H142 L148 220 H92 Z" fill="${k}"/><rect x="70" y="62" width="100" height="116" rx="26" fill="${c}" ${S}/><rect x="86" y="80" width="68" height="80" rx="14" fill="${k}"/><path d="M98 132 L112 116 L126 136 L142 104" fill="none" stroke="#A7DCCB" stroke-width="6" stroke-linejoin="round"/><path d="M170 100 h12" ${S}/>`;break;
+  case 'buds':s=`<rect x="54" y="96" width="132" height="94" rx="34" fill="${c}" ${S}/><path d="M54 130 H186" ${S}/><path d="M86 30 Q60 32 64 62 Q68 84 96 80 L104 46" fill="${w}" ${S}/><path d="M154 30 Q180 32 176 62 Q172 84 144 80 L136 46" fill="${w}" ${S}/><circle cx="120" cy="160" r="6" fill="${k}"/>`;break;
+  case 'headlamp':s=`<path d="M30 110 Q120 70 210 110" fill="none" stroke="${k}" stroke-width="16"/><path d="M30 110 Q120 70 210 110" fill="none" stroke="${c}" stroke-width="8"/><rect x="84" y="90" width="72" height="62" rx="12" fill="${c}" ${S}/><circle cx="120" cy="121" r="20" fill="#F4F4F1" ${S}/><path d="M120 160 v26 M96 154 l-14 22 M144 154 l14 22" stroke="${k}" stroke-width="6"/>`;break;
+  case 'bikelight':s=`<rect x="50" y="88" width="120" height="64" rx="32" fill="${c}" ${S}/><circle cx="82" cy="120" r="18" fill="#F4F4F1" ${S}/><path d="M170 120 H204" stroke="${k}" stroke-width="12"/><path d="M110 108 h40 M110 132 h28" ${S}/><path d="M40 92 l-20 -10 M36 120 h-22 M40 148 l-20 10" ${S}/>`;break;
+  case 'powerbank':s=`<rect x="62" y="40" width="116" height="160" rx="16" fill="${c}" ${S}/><path d="M104 22 H136 V40 H104 Z" fill="${k}"/><path d="M128 76 L102 124 H124 L112 168 L140 112 H118 Z" fill="#F4F4F1" ${S}/>`;break;
+  case 'tent':s=`<path d="M20 190 L120 40 L220 190 Z" fill="${c}" ${S}/><path d="M120 40 L92 190 M120 40 L148 190" ${S}/><path d="M100 190 L120 120 L140 190 Z" fill="${k}"/><path d="M10 192 H230" ${S}/>`;break;
+  case 'sleepbag':s=`<path d="M60 60 Q60 30 120 30 Q180 30 180 60 V190 Q180 206 164 206 H76 Q60 206 60 190 Z" fill="${c}" ${S}/><path d="M60 92 H180 M60 132 H180 M60 168 H180" ${S}/><ellipse cx="120" cy="58" rx="34" ry="16" fill="${w}" ${S}/>`;break;
+  case 'poles':s=`<path d="M86 30 L112 210 M154 30 L128 210" stroke="${k}" stroke-width="9"/><path d="M80 26 h14 v40 h-14 z M146 26 h14 v40 h-14 z" fill="${c}" ${S}/><path d="M96 120 l8 0 M136 120 l8 0" stroke="${c}" stroke-width="10"/><circle cx="112" cy="212" r="10" fill="${c}" ${S}/><circle cx="128" cy="212" r="10" fill="${c}" ${S}/>`;break;
+  case 'stove':s=`<path d="M70 120 H170 L160 196 H80 Z" fill="${c}" ${S}/><path d="M60 120 H180" ${S}/><path d="M90 104 Q96 70 120 60 Q112 86 128 92 Q140 74 134 54 Q164 78 150 104 Z" fill="#FF5A1F" ${S}/><path d="M96 150 h48" ${S}/>`;break;
+  case 'mat':s=`<rect x="30" y="80" width="150" height="100" fill="${c}" ${S}/><ellipse cx="190" cy="130" rx="26" ry="50" fill="${c}" ${S}/><ellipse cx="190" cy="130" rx="12" ry="28" fill="${w}" ${S}/><path d="M50 104 h110 M50 156 h110" stroke="${w}" stroke-width="6"/>`;break;
+  case 'rope':s=`<circle cx="120" cy="116" r="72" fill="none" stroke="${k}" stroke-width="22"/><circle cx="120" cy="116" r="72" fill="none" stroke="${c}" stroke-width="12"/><rect x="100" y="182" width="16" height="36" fill="${k}"/><rect x="126" y="182" width="16" height="36" fill="${k}"/>`;break;
+  default:s=`<rect x="60" y="60" width="120" height="120" fill="${c}" ${S}/>`;
+ }
+ return `<svg class="p" viewBox="0 0 240 230" aria-hidden="true">${s}</svg>`;
+}
+
+/* ---------- catalogue ---------- */
+const COL={ink:['Black','#1C1C1C'],blaze:['Ember','#E2542B'],hivis:['Volt','#DDEB3B'],cobalt:['Cobalt','#2F4BD8'],flare:['Hyper pink','#E0528D'],ice:['Glacier','#A7DCCB'],moss:['Forest','#2E6B4F'],sand:['Sand','#D8C39A'],white:['Summit white','#F4F4F1'],red:['Track red','#C6262E'],slate:['Slate','#5B6573']};
+const SIZES={top:['XS','S','M','L','XL','XXL'],bottom:['XS','S','M','L','XL','XXL'],bra:['XS','S','M','L','XL'],shoe:['UK 6','UK 7','UK 8','UK 9','UK 10','UK 11'],shoeW:['UK 3','UK 4','UK 5','UK 6','UK 7','UK 8'],one:['One size'],glove:['S','M','L','XL'],pack:['18 L','28 L','40 L'],tent:['2 person','3 person'],bottle:['500 ml','750 ml','1 L'],bag:['Regular','Long']};
+const CATS={
+ tops:{name:'Tops & tees',dept:'apparel'},bottoms:{name:'Shorts & tights',dept:'apparel'},outerwear:{name:'Jackets & shells',dept:'apparel'},bras:{name:'Sports bras',dept:'apparel'},
+ footwear:{name:'Footwear',dept:'footwear'},gadgets:{name:'Gadgets',dept:'gear'},camping:{name:'Camping',dept:'outdoor'},packs:{name:'Packs & bags',dept:'outdoor'},accessories:{name:'Accessories',dept:'accessories'}
+};
+const ACTS={run:'Running',train:'Training',hike:'Hiking',cycle:'Cycling',camp:'Camping',yoga:'Yoga'};
+const FEATS={waterproof:'Waterproof',reflective:'Reflective',quickdry:'Quick-dry',recycled:'Recycled materials',gps:'GPS',lightweight:'Under 300 g',insulated:'Insulated',uv:'UV 50+'};
+const BRANDS=['RAWKIT','Ridgeback','Velo Nine','Strata','Pulseline','Kintsu'];
+
+/* [name, brand, cat, gender, type, price, mrp, colours, sizeKey, acts, feats, blurb, specs] */
+const RAW=[
+ ['Tempo Mesh Tee','RAWKIT','tops','men','tee',1299,1799,['blaze','ink','ice'],'top',['run','train'],['quickdry','reflective'],'Open-knit mesh tee that dries before your cool-down ends.',{Fabric:'88% recycled polyester, 12% elastane',Weight:'110 g (size M)',Fit:'Regular'}],
+ ['Split Second Singlet','RAWKIT','tops','men','jersey',999,1399,['hivis','cobalt'],'top',['run'],['quickdry','lightweight'],'Race-day singlet with laser-cut vents and a bib-friendly front.',{Fabric:'100% recycled polyester',Weight:'74 g (size M)',Fit:'Slim'}],
+ ['Ironside Training Hoodie','Strata','tops','unisex','hoodie',2799,3499,['ink','moss','flare'],'top',['train'],['recycled'],'Heavy 380 gsm fleece hoodie for cold gym floors and early starts.',{Fabric:'70% organic cotton, 30% recycled polyester',Weight:'620 g (size M)',Fit:'Boxy'}],
+ ['Cloudburst 2.5L Rain Shell','Ridgeback','outerwear','unisex','jacket',6499,8999,['blaze','cobalt','ink'],'top',['hike','run','cycle'],['waterproof','lightweight','reflective'],'Packs into its own pocket and holds out a full monsoon afternoon.',{Waterproofing:'20,000 mm hydrostatic head',Breathability:'15,000 g/m²/24h',Weight:'285 g (size M)',Seams:'Fully taped'}],
+ ['Ridgeline Puffer','Ridgeback','outerwear','unisex','jacket',8999,11999,['hivis','slate'],'top',['hike','camp'],['insulated','recycled'],'Recycled synthetic fill that stays warm when it gets wet.',{Insulation:'100 g/m² recycled synthetic',Comfort:'Down to −5 °C',Weight:'460 g (size M)'}],
+ ['Gust Windbreaker','Velo Nine','outerwear','men','jacket',3499,4499,['ice','flare'],'top',['cycle','run'],['reflective','lightweight'],'Wind-blocking front, mesh back and a dropped tail for the saddle.',{Fabric:'Ripstop nylon front, mesh back',Weight:'140 g (size M)',Fit:'Cycling cut'}],
+ ['Stride 7" Shorts','RAWKIT','bottoms','men','shorts',1499,1999,['ink','cobalt','blaze'],'bottom',['run','train'],['quickdry','reflective'],'Built-in liner, zip pocket that fits a phone without bounce.',{Fabric:'4-way stretch woven',Inseam:'7 inch',Pockets:'2 side, 1 zip back'}],
+ ['Grind Joggers','Strata','bottoms','men','joggers',2299,2999,['ink','sand'],'bottom',['train'],['recycled'],'Tapered joggers with knee darts so squats do not fight you.',{Fabric:'Cotton-rich fleece back',Fit:'Tapered',Pockets:'Zip side and back'}],
+ ['Contour High-rise Tights','Kintsu','bottoms','women','leggings',2499,3299,['flare','ink','moss'],'bottom',['yoga','train','run'],['quickdry'],'Squat-proof, high-rise waistband that stays put on burpees.',{Fabric:'78% nylon, 22% elastane',Rise:'High',Length:'7/8'}],
+ ['Lift Off Sports Bra','Kintsu','bras','women','bra',1799,2299,['cobalt','hivis','ink'],'bra',['run','train'],['quickdry'],'High-support racerback with removable pads for running days.',{Support:'High',Fabric:'Moisture-wicking jersey',Closure:'Pull-on'}],
+ ['Flow Studio Bra','Kintsu','bras','women','bra',1299,1599,['ice','flare'],'bra',['yoga'],['recycled'],'Light-support, brushed fabric made for long holds.',{Support:'Light',Fabric:'Recycled nylon blend'}],
+ ['Monsoon Run Tee','RAWKIT','tops','women','tee',1199,1599,['flare','ice','hivis'],'top',['run'],['quickdry','reflective','uv'],'Anti-chafe flat seams and UPF 50 for midday long runs.',{Fabric:'Recycled polyester',UV:'UPF 50+',Fit:'Relaxed'}],
+ ['Volt Road Runner','Pulseline','footwear','men','shoe',7999,10999,['blaze','cobalt','ink'],'shoe',['run'],['lightweight','reflective'],'Nitrogen-foam daily trainer with an 8 mm drop and a wide toe box.',{Drop:'8 mm',Weight:'248 g (UK 8)',Cushion:'Max',Surface:'Road'}],
+ ['Volt Road Runner W','Pulseline','footwear','women','shoe',7999,10999,['flare','ice'],'shoeW',['run'],['lightweight','reflective'],'Women-specific last with a narrower heel and the same bouncy foam.',{Drop:'8 mm',Weight:'214 g (UK 5)',Cushion:'Max',Surface:'Road'}],
+ ['Scree Trail GTX','Ridgeback','footwear','unisex','trailshoe',10499,13999,['hivis','moss','ink'],'shoe',['hike','run'],['waterproof'],'5 mm lugs and a waterproof membrane for scree, mud and stream crossings.',{Drop:'6 mm',Lugs:'5 mm',Membrane:'Waterproof, breathable',Surface:'Trail'}],
+ ['Deadlift Trainer','Strata','footwear','unisex','shoe',5999,7499,['ink','red'],'shoe',['train'],[],'Flat, stable rubber outsole for heavy pulls and box jumps.',{Drop:'4 mm',Outsole:'Flat rubber',Weight:'310 g (UK 8)'}],
+ ['Pulse GPS Multisport Watch','Pulseline','gadgets','unisex','watch',18999,24999,['ink','blaze','ice'],'one',['run','cycle','hike'],['gps','waterproof'],'Dual-band GPS, 14-day battery, wrist heart rate and offline maps.',{Battery:'14 days smartwatch, 30 h GPS',GPS:'Dual-band multi-GNSS',Water:'5 ATM',Display:'1.3" AMOLED',Weight:'48 g'}],
+ ['Clip HR Chest Strap','Pulseline','gadgets','unisex','watch',4499,5499,['ink'],'one',['run','train','cycle'],['waterproof'],'ECG-accurate heart rate over Bluetooth and ANT+ to any app.',{Battery:'CR2032, 400 h',Connectivity:'Bluetooth, ANT+',Water:'3 ATM'}],
+ ['Tread Open-ear Buds','Pulseline','gadgets','unisex','buds',5999,7999,['hivis','ink','flare'],'one',['run','cycle','train'],['waterproof','lightweight'],'Open-ear design so you hear traffic; IPX5 sweat-proof.',{Battery:'8 h buds, 32 h with case',Water:'IPX5',Weight:'9 g per bud'}],
+ ['Nightfall 800 Headlamp','Ridgeback','gadgets','unisex','headlamp',3299,4299,['blaze','cobalt'],'one',['hike','run','camp'],['waterproof','lightweight'],'800 lumens, red night mode and USB-C charging in 2 hours.',{Output:'800 lm max',Beam:'Up to 140 m',Battery:'USB-C rechargeable, 2 h charge',Water:'IPX6',Weight:'86 g'}],
+ ['Beacon Bike Light Set','Velo Nine','gadgets','unisex','bikelight',2799,3499,['ink','hivis'],'one',['cycle'],['waterproof','reflective'],'1000 lm front, 120 lm rear, daytime flash visible to 1 km.',{Front:'1000 lm',Rear:'120 lm',Battery:'Up to 9 h',Water:'IPX5'}],
+ ['Overland 20000 Power Bank','Strata','gadgets','unisex','powerbank',3999,4999,['moss','blaze'],'one',['camp','hike'],['waterproof'],'Rugged 20,000 mAh bank that charges a phone 4 times.',{Capacity:'20,000 mAh',Output:'45 W USB-C PD',Water:'IP67',Weight:'420 g'}],
+ ['Basecamp 2 Tent','Ridgeback','camping','unisex','tent',14999,19999,['hivis','blaze'],'tent',['camp','hike'],['waterproof','lightweight'],'Freestanding 2-door tent that pitches in under 4 minutes.',{Capacity:'2 or 3 person',Weight:'1.9 kg (2P)',Rating:'3000 mm fly',Season:'3-season'}],
+ ['Ember −2 Sleeping Bag','Ridgeback','camping','unisex','sleepbag',7999,9999,['cobalt','moss'],'bag',['camp','hike'],['insulated','recycled'],'Mummy cut, recycled fill, rated comfortable to −2 °C.',{Comfort:'−2 °C',Limit:'−8 °C',Weight:'1.2 kg',Packed:'22 × 36 cm'}],
+ ['Flint Camp Stove','Strata','camping','unisex','stove',2999,3799,['slate','blaze'],'one',['camp'],['lightweight'],'Boils a litre in 3.5 minutes; folds into its own pot.',{Output:'2.6 kW',Boil:'1 L in 3.5 min',Weight:'280 g',Fuel:'Screw-on canister'}],
+ ['Switchback Trekking Poles','Ridgeback','camping','unisex','poles',3999,4999,['blaze','ink'],'one',['hike'],['lightweight'],'Carbon, three-section, flick-lock poles that pack to 62 cm.',{Material:'Carbon',Length:'110–130 cm',Packed:'62 cm',Weight:'420 g pair'}],
+ ['Summit 28 Daypack','RAWKIT','packs','unisex','pack',4999,6499,['blaze','cobalt','ink'],'pack',['hike','cycle'],['waterproof','reflective'],'Ventilated back panel, hip belt and a rain cover in the base.',{Volume:'18, 28 or 40 L',Back:'Ventilated mesh',Extras:'Rain cover, hydration sleeve'}],
+ ['Vest 8 Hydration Pack','Pulseline','packs','unisex','hydropack',4499,5999,['hivis','flare'],'glove',['run','hike'],['lightweight','reflective'],'Bounce-free running vest with two 500 ml soft flasks.',{Volume:'8 L',Flasks:'2 × 500 ml included',Weight:'210 g'}],
+ ['Thermo Steel Bottle','Strata','accessories','unisex','bottle',1499,1999,['hivis','blaze','cobalt','ink'],'bottle',['hike','train','camp','cycle'],['insulated'],'Keeps water cold for 24 hours, even in a parked car in May.',{Material:'18/8 stainless steel',Cold:'24 h',Hot:'12 h'}],
+ ['Grip Cycling Gloves','Velo Nine','accessories','unisex','gloves',1199,1499,['ink','hivis'],'glove',['cycle'],['reflective'],'Gel palm pads and touchscreen fingertips.',{Palm:'Gel padded',Closure:'Velcro',Touchscreen:'Yes'}],
+ ['Glare Sport Shades','Velo Nine','accessories','unisex','shades',2499,3499,['cobalt','flare','ink'],'one',['cycle','run','hike'],['uv','lightweight'],'Wrap lens with UV400 protection and no-slip nose pads.',{Lens:'Polycarbonate, UV400',Weight:'26 g',Case:'Hard case included'}],
+ ['Run Cap Ultralight','RAWKIT','accessories','unisex','cap',899,1199,['hivis','ink','white'],'one',['run'],['quickdry','reflective','lightweight'],'Perforated crown, soft brim you can fold into a pocket.',{Fabric:'Recycled polyester',Weight:'48 g'}],
+ ['Cushion Crew Socks 3-pack','RAWKIT','accessories','unisex','socks',799,999,['white','ink','flare'],'glove',['run','train','hike'],['quickdry'],'Targeted cushioning and a heel tab that stops slipping.',{Fabric:'Merino and nylon blend',Pack:'3 pairs'}],
+ ['Ground Yoga Mat 5 mm','Kintsu','accessories','unisex','mat',2299,2999,['flare','moss','ice'],'one',['yoga','train'],['recycled'],'Natural rubber grip that holds even when your palms do not.',{Thickness:'5 mm',Size:'183 × 61 cm',Material:'Natural rubber'}],
+ ['Speed Rope Pro','Strata','accessories','unisex','rope',999,1299,['blaze','ink'],'one',['train'],['lightweight'],'Ball-bearing handles and an adjustable steel cable.',{Cable:'2.5 mm coated steel',Length:'Adjustable to 3 m'}]
+];
+const PRODUCTS=RAW.map((r,i)=>{
+ const [name,brand,cat,g,type,price,mrp,cols,sk,acts,feats,blurb,specs]=r;
+ const h=[...name].reduce((a,ch)=>(a*31+ch.charCodeAt(0))>>>0,7);
+ const sizes=SIZES[sk];
+ const stock=sizes.map((_,j)=>{const v=(h>>>(j*3))%13;return v===0?0:v===1?2:v+4});
+ if(stock.every(x=>x===0))stock[0]=6;
+ return {id:i+1,slug:name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),name,brand,cat,g,type,price,mrp,
+  colors:cols.map(c=>({key:c,name:COL[c][0],hex:COL[c][1]})),sizeKey:sk,sizes,stock,acts,feats,blurb,specs,
+  rating:+(4+((h%9)/10)).toFixed(1),reviews:30+(h%640),isNew:h%4===0,hot:h%5===1,
+  fit:sk==='shoe'||sk==='shoeW'?(h%3===0?'Runs small':'True to size'):sk==='top'||sk==='bottom'||sk==='bra'?(h%4===0?'Runs small':h%4===1?'Runs large':'True to size'):null};
+});
+const P=id=>PRODUCTS.find(p=>p.id===id);
+const bySlug=s=>PRODUCTS.find(p=>p.slug===s);
+const offPct=p=>Math.round((1-p.price/p.mrp)*100);
+const totalStock=p=>p.stock.reduce((a,b)=>a+b,0);
+const cardBg=()=>'#F6F6F6';
+
+/* ============================================================
+   STATE (memory only)
+   ============================================================ */
+const S={cart:[],wish:[],recent:[],coupon:null};
+const FREE_SHIP=2999;
+IC.left='<path d="m15 5-7 7 7 7"/>';IC.right='<path d="m9 5 7 7-7 7"/>';IC.sliders='<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>';
+const icn=(n,sw=1.6)=>`<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]||''}</svg>`;
+
+/* ---------- menu config ---------- */
+const NAV=[
+ {id:'men',label:'Men',feat:[13,4],cols:[
+   ['Clothing',[['Tops & T-shirts','g=men&cat=tops'],['Shorts & joggers','g=men&cat=bottoms'],['Jackets','cat=outerwear'],['All clothing','g=men']]],
+   ['Shoes',[['Road running','cat=footwear&act=run'],['Trail & hiking','cat=footwear&act=hike'],['Gym & training','cat=footwear&act=train']]],
+   ['Shop by sport',[['Running','g=men&act=run'],['Training','g=men&act=train'],['Cycling','act=cycle'],['Hiking','act=hike']]]]},
+ {id:'women',label:'Women',feat:[9,10],cols:[
+   ['Clothing',[['Sports bras','g=women&cat=bras'],['Leggings & tights','g=women&cat=bottoms'],['Tops & T-shirts','g=women&cat=tops'],['Jackets','cat=outerwear']]],
+   ['Shoes',[['Road running','g=women&cat=footwear'],['Trail & hiking','cat=footwear&act=hike'],['Gym & training','cat=footwear&act=train']]],
+   ['Shop by sport',[['Yoga','act=yoga'],['Running','g=women&act=run'],['Training','g=women&act=train'],['Hiking','act=hike']]]]},
+ {id:'gear',label:'Gear & gadgets',feat:[17,20],cols:[
+   ['Track',[['GPS watches','type=watch'],['Heart-rate sensors','q=chest strap'],['All gadgets','cat=gadgets']]],
+   ['Light',[['Headlamps','type=headlamp'],['Bike lights','type=bikelight']]],
+   ['Power & sound',[['Sport earbuds','type=buds'],['Power banks','type=powerbank']]]]},
+ {id:'outdoor',label:'Outdoor',feat:[23,27],cols:[
+   ['Sleep',[['Tents','type=tent'],['Sleeping bags','type=sleepbag']]],
+   ['Cook & carry',[['Camp stoves','type=stove'],['Daypacks','type=pack'],['Hydration vests','type=hydropack'],['Bottles','type=bottle']]],
+   ['On the trail',[['Trekking poles','type=poles'],['Rain jackets','cat=outerwear&feat=waterproof'],['Trail shoes','cat=footwear&act=hike']]]]},
+ {id:'acc',label:'Accessories',feat:[31,34],cols:[
+   ['Wear',[['Caps','type=cap'],['Socks','type=socks'],['Gloves','type=gloves'],['Sunglasses','type=shades']]],
+   ['Train',[['Yoga mats','type=mat'],['Skipping ropes','type=rope']]],
+   ['Brands',BRANDS.map(b=>[b,'brand='+encodeURIComponent(b)])]]}
+];
+const TYPE_LABEL={watch:'GPS watches',headlamp:'Headlamps',bikelight:'Bike lights',buds:'Sport earbuds',powerbank:'Power banks',tent:'Tents',sleepbag:'Sleeping bags',stove:'Camp stoves',pack:'Daypacks',hydropack:'Hydration vests',bottle:'Bottles',poles:'Trekking poles',cap:'Caps',socks:'Socks',gloves:'Gloves',shades:'Sunglasses',mat:'Yoga mats',rope:'Skipping ropes'};
+function catLabel(p){const g=p.g==='men'?'Men’s ':p.g==='women'?'Women’s ':'';const base={tops:'top',bottoms:p.type==='leggings'?'leggings':p.type==='joggers'?'joggers':'shorts',outerwear:'jacket',bras:'sports bra',footwear:p.type==='trailshoe'?'trail shoes':p.acts.includes('train')&&!p.acts.includes('run')?'training shoes':'running shoes'}[p.cat];
+ if(base)return (g||'')+(g?base:base.replace(/^./,c=>c.toUpperCase()));
+ return TYPE_LABEL[p.type]?TYPE_LABEL[p.type].replace(/s$/,'').replace('Sunglasse','Sunglasses').replace('Glove','Gloves').replace('Sock','Socks').replace('Skipping rope','Skipping rope'):CATS[p.cat].name}
+function flagFor(p){if(offPct(p)>=28)return ['sale',`${offPct(p)}% off`];if(p.isNew)return ['','Just in'];if(p.feats.includes('recycled'))return ['','Recycled materials'];if(p.hot)return ['','Bestseller'];return null}
+
+/* ---------- header, mega, mobile nav ---------- */
+function renderNav(){
+ $('#nav').innerHTML=NAV.map(n=>`<button class="nav-item" data-mega="${n.id}" aria-expanded="false" aria-controls="mega">${n.label}</button>`).join('')+`<a class="nav-item sale" href="#/shop?sale=1">Sale</a>`;
+}
+let megaOpen=null;
+function openMega(id){
+ const n=NAV.find(x=>x.id===id);if(!n)return;megaOpen=id;
+ $('#mega').innerHTML=`<div class="wrap"><div class="mega-in">
+  ${n.cols.map(([h,links])=>`<div class="mega-col"><h4>${h}</h4>${links.map(([l,qs])=>`<a href="#/shop?${qs}">${l}</a>`).join('')}</div>`).join('')}
+  <div class="mega-feat">${n.feat.map(P).map(p=>`<a href="#/p/${p.slug}"><div class="mf-art">${art(p.type,p.colors[0].hex)}</div><b>${esc(p.name)}</b><div class="muted">${inr(p.price)}</div></a>`).join('')}</div>
+ </div></div>`;
+ $('#mega').classList.add('open');$$('[data-mega]').forEach(b=>b.setAttribute('aria-expanded',b.dataset.mega===id));
+}
+function closeMega(){megaOpen=null;$('#mega').classList.remove('open');$$('[data-mega]').forEach(b=>b.setAttribute('aria-expanded','false'))}
+function renderMnav(){
+ $('#mnav').innerHTML=`<div class="mpanel root" id="mRoot"><div class="mtop"><span></span><button class="icon-btn" data-close aria-label="Close menu">${icn('x')}</button></div>
+  ${NAV.map(n=>`<button class="mlink" data-msub="${n.id}">${n.label}${icn('right')}</button>`).join('')}
+  <a class="mlink" href="#/shop?sale=1" style="color:var(--sale)">Sale</a><a class="mlink" href="#/shop?new=1">New arrivals</a><a class="mlink" href="#/about">About us</a>
+  <div class="mfoot"><p>Free delivery over ${inr(FREE_SHIP)} and 30-day returns with free pickup.</p><div class="btns"><a class="btn" href="#/shop">Shop all</a><a class="btn btn-line" href="#/about#stores">Find a store</a></div></div></div>
+  ${NAV.map(n=>`<div class="mpanel sub msub" id="m-${n.id}"><div class="mtop"><button class="btn btn-sm btn-line" data-mback>${icn('left')}All</button><button class="icon-btn" data-close aria-label="Close menu">${icn('x')}</button></div><h3>${n.label}</h3>${n.cols.map(([h,links])=>`<h5>${h}</h5>${links.map(([l,qs])=>`<a href="#/shop?${qs}">${l}</a>`).join('')}`).join('')}</div>`).join('')}`;
+}
+
+/* ---------- product card ---------- */
+function card(p){
+ const f=flagFor(p);
+ return `<article class="card" data-card="${p.id}" data-ci="0">
+  <div class="media"><a class="art" href="#/p/${p.slug}" aria-label="${esc(p.name)}">${art(p.type,p.colors[0].hex)}</a>
+   <button class="fav" data-wish="${p.id}" aria-pressed="${S.wish.includes(p.id)}" aria-label="Add ${esc(p.name)} to favourites">${icn(S.wish.includes(p.id)?'heartf':'heart')}</button>
+   <button class="btn btn-light btn-sm quick" data-qv="${p.id}">Quick add</button></div>
+  <div class="body">
+   ${f?`<span class="flag ${f[0]}">${f[1]}</span>`:''}
+   <a class="name" href="#/p/${p.slug}">${esc(p.name)}</a>
+   <span class="cat">${esc(catLabel(p))}</span>
+   <span class="cols">${p.colors.length} colour${p.colors.length>1?'s':''}</span>
+   <div class="sws" role="group" aria-label="Colours">${p.colors.map((c,i)=>`<button class="sw${i===0?' on':''}" style="background:${c.hex}" data-sw="${i}" aria-label="${esc(c.name)}" aria-pressed="${i===0}"></button>`).join('')}</div>
+   <div class="price-row"><span>${inr(p.price)}</span>${offPct(p)>=10?`<span class="mrp">${inr(p.mrp)}</span><span class="off">${offPct(p)}% off</span>`:''}</div>
+  </div></article>`;
+}
+function railBlock(id,title,items,link){
+ return `<section class="sec"><div class="wrap"><div class="sec-head"><h2 class="h-md">${title}</h2><div class="rail-nav">${link?`<a class="tlink" href="${link}" style="margin-right:10px">Shop all</a>`:''}<button class="circ" data-rail="${id}" data-dir="-1" aria-label="Scroll left">${icn('left')}</button><button class="circ" data-rail="${id}" data-dir="1" aria-label="Scroll right">${icn('right')}</button></div></div>
+  <div class="rail" id="${id}">${items}</div></div></section>`;
+}
+
+/* ============================================================
+   HOME
+   ============================================================ */
+const FINDER={act:null,where:null,budget:null};
+function pageHome(){
+ const trend=PRODUCTS.filter(p=>p.isNew||p.hot).slice(0,10);
+ const loved=[...PRODUCTS].sort((a,b)=>b.rating*b.reviews-a.rating*a.reviews).slice(0,8);
+ const shell=P(4),shoe=P(15),kit=[P(4),P(20),P(27)];
+ return `
+ <section class="hero">
+  <a class="hero-media" href="#/p/${shell.slug}" aria-label="Shop the ${esc(shell.name)}">
+   <div class="h-art">${art(shell.type,shell.colors[0].hex).replace('class="p"','class="p a1"')}${art(shoe.type,shoe.colors[0].hex).replace('class="p"','class="p a2"')}</div>
+   <span class="h-tag">${esc(shell.name)} · ${inr(shell.price)}</span>
+  </a>
+  <div class="wrap hero-copy">
+   <div class="eyebrow">The wet-season edit</div>
+   <h1 class="display h-xl">Made for the monsoon</h1>
+   <p>Waterproof shells, grippy trail shoes and kit that dries before your next run. Every piece is worn through real rain before it goes on sale.</p>
+   <div class="hero-ctas"><a class="btn" href="#/shop?feat=waterproof">Shop waterproof</a><a class="btn btn-line" href="#finder" data-scrollto="finder">Find my gear</a></div>
+  </div>
+ </section>
+
+ ${railBlock('sportRail','Shop by sport',[['run','Running','shoe','#E2542B'],['train','Training','rope','#1C1C1C'],['hike','Hiking','trailshoe','#2E6B4F'],['cycle','Cycling','bikelight','#2F4BD8'],['camp','Camping','tent','#DDEB3B'],['yoga','Yoga','mat','#E0528D']].map(([k,l,t,c])=>`<a class="sport" href="#/shop?act=${k}"><div class="sp-art">${art(t,c)}</div><b>${l}</b></a>`).join(''))}
+
+ ${railBlock('trendRail','Trending this week',trend.map(card).join(''),'#/shop?new=1')}
+
+ <section class="sec"><div class="wrap"><h2 class="h-md" style="margin-bottom:24px">Featured</h2><div class="trio">
+  ${[['g=men','Men',P(13),'Road shoes and race-day kit'],['g=women','Women',P(10),'High support, high-rise, no slipping'],['cat=gadgets','Gear & gadgets',P(17),'GPS, lights and sound for long days']].map(([qs,l,p,s])=>`<a class="panel" href="#/shop?${qs}"><div class="pa">${art(p.type,p.colors[0].hex)}</div><div class="pc"><span>${s}</span><span class="btn btn-light">${l}</span></div></a>`).join('')}
+ </div></div></section>
+
+ <section class="sec" id="finder"><div class="wrap finder">
+  <div><h2 class="display h-lg" style="margin-bottom:16px">Find your gear</h2><p class="lead">Answer three quick questions and we narrow ${PRODUCTS.length} products down to the ones that suit you.</p>
+   <div class="f-step"><h4>What are you doing?</h4><div class="pills">${Object.entries(ACTS).map(([k,v])=>`<button class="pill" data-fd="act" data-v="${k}" aria-pressed="${FINDER.act===k}">${v}</button>`).join('')}</div></div>
+   <div class="f-step"><h4>What’s the weather like?</h4><div class="pills">${[['wet','Rain'],['cold','Cold'],['hot','Hot and humid'],['dark','After dark']].map(([k,v])=>`<button class="pill" data-fd="where" data-v="${k}" aria-pressed="${FINDER.where===k}">${v}</button>`).join('')}</div></div>
+   <div class="f-step"><h4>Budget <small>per item</small></h4><div class="pills">${[[3000,'Under ₹3,000'],[8000,'Under ₹8,000'],[99999,'Any']].map(([k,v])=>`<button class="pill" data-fd="budget" data-v="${k}" aria-pressed="${FINDER.budget==k}">${v}</button>`).join('')}</div></div>
+  </div>
+  <div id="finderOut">${finderResults()}</div>
+ </div></section>
+
+ <section class="sec"><div class="wrap split">
+  <div class="sm">${kit.map((p,i)=>art(p.type,p.colors[0].hex).replace('class="p"',`class="p" style="position:absolute;width:${[52,30,34][i]}%;${['left:6%;top:10%','right:8%;top:12%','right:14%;bottom:8%'][i]}"`)).join('')}</div>
+  <div class="sc"><div class="eyebrow" style="font-weight:600;margin-bottom:10px">Bundle and save 10%</div><h2 class="display h-lg" style="margin-bottom:18px">The trail kit</h2>
+   <p class="lead">Rain jacket, headlamp and a daypack with its own rain cover. Add them together and the bundle price comes off in your bag.</p>
+   <div style="display:grid;gap:4px;margin:6px 0 26px">${kit.map(p=>`<a href="#/p/${p.slug}" style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-weight:500"><span>${esc(p.name)}</span><span>${inr(p.price)}</span></a>`).join('')}</div>
+   <div><button class="btn btn-lg" data-addkit="${kit.map(p=>p.id).join(',')}">Add the kit · ${inr(kit.reduce((a,p)=>a+p.price,0)*.9)}</button></div></div>
+ </div></section>
+
+ <section class="sec"><div class="wrap"><div class="sec-head"><h2 class="h-md">Most loved</h2><a class="tlink" href="#/shop?sort=rating">Shop top rated</a></div><div class="pgrid four">${loved.map(card).join('')}</div></div></section>
+
+ <section class="sec"><div class="wrap"><div class="quotes">${[['The rain jacket survived three days of rain on the Kudremukh trek. My friend’s “waterproof” one did not.','Ananya R., Cloudburst Rain Jacket'],['The fit finder said M. I would have bought L. M was right, and I didn’t have to send anything back.','Karthik S., Tempo Mesh Tee'],['The headlamp lasted the whole night climb up Kalsubai on the medium setting, with battery to spare.','Farhan M., Nightfall 800 Headlamp']].map(([q,w])=>`<figure class="quote" style="margin:0"><blockquote>“${q}”</blockquote><figcaption>${w}</figcaption></figure>`).join('')}</div></div></section>
+
+ <section class="sec" style="padding-top:0"><div class="wrap"><div class="brands">${BRANDS.map(b=>`<a href="#/shop?brand=${encodeURIComponent(b)}">${b}</a>`).join('')}</div></div></section>
+
+ <section class="member" id="member"><div class="wrap"><h2 class="display h-lg">New drops land on Thursdays</h2><p class="lead" style="margin:16px auto 0">Get the list a day early, plus alerts when a sold-out size is back.</p>
+  <form data-news><label class="sr-only" for="newsEmail">Email address</label><input id="newsEmail" type="email" placeholder="Email address" required><button class="btn">Sign up</button></form></div></section>`;
+}
+function finderResults(){
+ const {act,where,budget}=FINDER;
+ let list=PRODUCTS.slice();
+ if(act)list=list.filter(p=>p.acts.includes(act));
+ if(where){const need={wet:['waterproof','quickdry'],cold:['insulated'],hot:['quickdry','uv','lightweight'],dark:['reflective']}[where];list=list.filter(p=>p.feats.some(f=>need.includes(f))||(where==='dark'&&['headlamp','bikelight'].includes(p.type)))}
+ if(budget)list=list.filter(p=>p.price<=+budget);
+ list.sort((a,b)=>b.rating*b.reviews-a.rating*a.reviews);
+ const any=act||where||budget;
+ if(!list.length)return `<div class="empty" style="background:var(--soft);border-radius:12px"><h3>No exact match</h3><p class="muted" style="margin:0 auto">Try a higher budget or a different weather option.</p></div>`;
+ const qs=new URLSearchParams();if(act)qs.set('act',act);if(budget&&+budget<99999)qs.set('max',budget);if(where)qs.set('feat',{wet:'waterproof',cold:'insulated',hot:'quickdry',dark:'reflective'}[where]);
+ return `<div class="f-head"><h3 class="h-sm">${any?`${list.length} match${list.length===1?'':'es'}`:'Popular right now'}</h3>${any?`<a class="tlink" href="#/shop?${qs}">See all</a>`:''}</div><div class="f-results">${list.slice(0,3).map(card).join('')}</div>`;
+}
+
+/* ============================================================
+   LISTING
+   ============================================================ */
+const PAGE=12;
+function filterList(params,skip){
+ let L=PRODUCTS.slice();const g=params.get('g'),cat=params.get('cat'),q=(params.get('q')||'').toLowerCase().trim(),type=params.get('type');
+ if(g)L=L.filter(p=>p.g===g||p.g==='unisex');
+ if(cat)L=L.filter(p=>p.cat===cat);
+ if(type)L=L.filter(p=>p.type===type);
+ if(params.get('sale'))L=L.filter(p=>offPct(p)>=25);
+ if(params.get('new'))L=L.filter(p=>p.isNew||p.hot);
+ if(q)L=L.filter(p=>q.split(/\s+/).every(t=>(p.name+' '+p.brand+' '+CATS[p.cat].name+' '+catLabel(p)+' '+p.acts.map(a=>ACTS[a]).join(' ')+' '+p.blurb).toLowerCase().includes(t)));
+ const multi=k=>(params.get(k)||'').split(',').filter(Boolean);
+ if(skip!=='act'&&multi('act').length)L=L.filter(p=>multi('act').some(a=>p.acts.includes(a)));
+ if(skip!=='brand'&&multi('brand').length)L=L.filter(p=>multi('brand').includes(p.brand));
+ if(skip!=='color'&&multi('color').length)L=L.filter(p=>p.colors.some(c=>multi('color').includes(c.key)));
+ if(skip!=='size'&&multi('size').length)L=L.filter(p=>p.sizes.some((s,i)=>multi('size').includes(s)&&p.stock[i]>0));
+ if(skip!=='feat'&&multi('feat').length)L=L.filter(p=>multi('feat').every(f=>p.feats.includes(f)));
+ if(params.get('stock'))L=L.filter(p=>totalStock(p)>0);
+ if(params.get('rating'))L=L.filter(p=>p.rating>=+params.get('rating'));
+ const mn=+params.get('min')||0,mx=+params.get('max')||Infinity;L=L.filter(p=>p.price>=mn&&p.price<=mx);
+ return L;
+}
+const facet=(L,fn)=>{const m={};L.forEach(p=>[].concat(fn(p)).forEach(k=>m[k]=(m[k]||0)+1));return m};
+let filtersHidden=false,keepSheet=false;
+function listTitle(params){
+ const g=params.get('g'),cat=params.get('cat'),type=params.get('type'),q=params.get('q'),sel=k=>(params.get(k)||'').split(',').filter(Boolean);
+ if(q)return `Results for “${esc(q)}”`;
+ if(type)return TYPE_LABEL[type]||'Shop';
+ if(cat)return (g?{men:'Men’s ',women:'Women’s '}[g]:'')+(g?CATS[cat].name.toLowerCase():CATS[cat].name);
+ if(g)return g==='men'?'Men':'Women';
+ if(params.get('sale'))return 'Sale';if(params.get('new'))return 'New arrivals';
+ if(sel('act').length===1)return ACTS[sel('act')[0]];
+ if(sel('brand').length===1)return sel('brand')[0];
+ return 'All products';
+}
+function pageShop(params){
+ const L=filterList(params);
+ const sort=params.get('sort')||'featured';
+ const sorters={featured:(a,b)=>(b.hot-a.hot)||(b.rating-a.rating),new:(a,b)=>(b.isNew-a.isNew)||(b.id-a.id),low:(a,b)=>a.price-b.price,high:(a,b)=>b.price-a.price,rating:(a,b)=>b.rating-a.rating};
+ L.sort(sorters[sort]||sorters.featured);
+ const n=+(params.get('n')||1),shown=L.slice(0,n*PAGE);
+ const sel=k=>(params.get(k)||'').split(',').filter(Boolean);
+ const fA=facet(filterList(params,'act'),p=>p.acts),fB=facet(filterList(params,'brand'),p=>p.brand),fC=facet(filterList(params,'color'),p=>p.colors.map(c=>c.key)),fF=facet(filterList(params,'feat'),p=>p.feats),fS=facet(filterList(params,'size'),p=>p.sizes.filter((s,i)=>p.stock[i]>0));
+ const g=params.get('g'),cat=params.get('cat');
+ const title=listTitle(params);
+ const act=[];
+ ['act','brand','color','size','feat'].forEach(k=>sel(k).forEach(v=>act.push([k,v,k==='act'?ACTS[v]:k==='color'?COL[v][0]:k==='feat'?FEATS[v]:v])));
+ if(params.get('min')||params.get('max'))act.push(['price','',`${inr(+params.get('min')||0)} – ${params.get('max')?inr(+params.get('max')):'any'}`]);
+ if(params.get('rating'))act.push(['rating','',params.get('rating')+'★ & up']);
+ if(params.get('stock'))act.push(['stock','','In stock']);
+ const subs=g?[['tops','Tops'],['bottoms',g==='women'?'Leggings':'Shorts & joggers'],['outerwear','Jackets'],['footwear','Shoes']].concat(g==='women'?[['bras','Sports bras']]:[]).map(([c,l])=>[`g=${g}&cat=${c}`,l,cat===c])
+  :Object.entries(ACTS).map(([k,v])=>[`act=${k}`,v,sel('act').length===1&&sel('act')[0]===k]);
+ const catLinks=Object.entries(CATS).filter(([k])=>filterList(new URLSearchParams(g?{g,cat:k}:{cat:k})).length).map(([k,c])=>[`${g?'g='+g+'&':''}cat=${k}`,c.name,cat===k]);
+ return `
+ <div class="list-top"><div class="wrap"><h1>${title} <small>(${L.length})</small></h1>
+  <div class="lt-actions"><button class="lt-btn lt-hide" data-hidefilters>${filtersHidden?'Show filters':'Hide filters'} ${icn('sliders')}</button><button class="lt-btn lt-mobile" data-openfilters id="mFilterBtn">Filter${act.length?` (${act.length})`:''} ${icn('sliders')}</button>
+   <label class="sortwrap"><span class="sr-only">Sort by</span><select id="sortSel">${[['featured','Sort by: Featured'],['new','Newest'],['low','Price: low to high'],['high','Price: high to low'],['rating','Top rated']].map(([v,l])=>`<option value="${v}" ${v===sort?'selected':''}>${l}</option>`).join('')}</select>${icn('chev')}</label></div></div></div>
+ <div class="wrap">
+  <div class="subcats">${subs.map(([qs,l,on])=>`<a class="pill${on?' on':''}" href="#/shop?${qs}">${l}</a>`).join('')}</div>
+  <div class="shop${filtersHidden?' nofilters':''}">
+   <aside class="filters" id="filters" aria-label="Filters">
+    <div class="sheet-head"><b>Filter</b><button class="icon-btn" data-closefilters aria-label="Close filters">${icn('x')}</button></div>
+    <div class="fl-cats" style="padding-bottom:16px">${catLinks.map(([qs,l,on])=>`<a href="#/shop?${qs}" class="${on?'on':''}">${l}</a>`).join('')}</div>
+    <details class="fg" open><summary><span>Sport ${sel('act').length?`<small>(${sel('act').length})</small>`:''}</span>${icn('chev')}</summary><div class="fb">${Object.entries(ACTS).map(([k,v])=>`<label class="fopt"><input type="checkbox" data-f="act" value="${k}" ${sel('act').includes(k)?'checked':''}>${v}<span class="n">${fA[k]||0}</span></label>`).join('')}</div></details>
+    <details class="fg" open><summary><span>Size ${sel('size').length?`<small>(${sel('size').length})</small>`:''}</span>${icn('chev')}</summary><div class="fb"><div class="size-grid">${[...new Set(PRODUCTS.flatMap(p=>p.sizes))].filter(s=>fS[s]||sel('size').includes(s)).slice(0,24).map(s=>`<button class="size-btn" data-fsize="${esc(s)}" aria-pressed="${sel('size').includes(s)}">${esc(s)}</button>`).join('')}</div><button class="tlink" style="margin-top:12px;font-size:.92rem;color:var(--ink-2)" data-sizeguide="apparel">Size guide</button></div></details>
+    <details class="fg" open><summary><span>Colour ${sel('color').length?`<small>(${sel('color').length})</small>`:''}</span>${icn('chev')}</summary><div class="fb"><div class="col-grid">${Object.entries(COL).filter(([k])=>fC[k]||sel('color').includes(k)).map(([k,[nm,hx]])=>`<button class="col-opt" data-fcolor="${k}" aria-pressed="${sel('color').includes(k)}"><span class="sw" style="background:${hx}"></span>${nm}</button>`).join('')}</div></div></details>
+    <details class="fg"><summary><span>Price</span>${icn('chev')}</summary><div class="fb"><div class="range-row"><input type="number" id="pmin" min="0" placeholder="Min ₹" value="${esc(params.get('min')||'')}" aria-label="Minimum price"><span class="muted">to</span><input type="number" id="pmax" min="0" placeholder="Max ₹" value="${esc(params.get('max')||'')}" aria-label="Maximum price"></div><div class="pills" style="margin-top:12px">${[[0,2000],[2000,5000],[5000,10000],[10000,0]].map(([a,b])=>`<button class="pill" style="min-height:34px;padding:0 12px;font-size:.88rem" data-prange="${a}-${b}">${b?`${inr(a)}–${inr(b)}`:`Over ${inr(a)}`}</button>`).join('')}</div><button class="btn btn-sm" style="margin-top:12px" data-pricego>Apply</button></div></details>
+    <details class="fg"><summary><span>Features ${sel('feat').length?`<small>(${sel('feat').length})</small>`:''}</span>${icn('chev')}</summary><div class="fb">${Object.entries(FEATS).map(([k,v])=>`<label class="fopt"><input type="checkbox" data-f="feat" value="${k}" ${sel('feat').includes(k)?'checked':''}>${v}<span class="n">${fF[k]||0}</span></label>`).join('')}</div></details>
+    <details class="fg"><summary><span>Brand ${sel('brand').length?`<small>(${sel('brand').length})</small>`:''}</span>${icn('chev')}</summary><div class="fb">${BRANDS.map(b=>`<label class="fopt"><input type="checkbox" data-f="brand" value="${esc(b)}" ${sel('brand').includes(b)?'checked':''}>${b}<span class="n">${fB[b]||0}</span></label>`).join('')}</div></details>
+    <details class="fg"><summary><span>Rating and availability</span>${icn('chev')}</summary><div class="fb">${[4.5,4].map(r=>`<label class="fopt"><input type="radio" name="rt" data-frating="${r}" ${params.get('rating')==r?'checked':''}>${r} stars and up</label>`).join('')}<label class="fopt"><input type="checkbox" data-fstock ${params.get('stock')?'checked':''}>Hide sold-out items</label></div></details>
+   </aside>
+   <div>
+    ${act.length?`<div class="active-f">${act.map(([k,v,l])=>`<button data-unf="${k}" data-v="${esc(v)}" aria-label="Remove filter ${esc(l)}">${esc(l)}${icn('x',2)}</button>`).join('')}<a class="tlink" style="align-self:center;margin-left:6px" href="#/shop?${keepBase(params)}">Clear all</a></div>`:''}
+    ${!L.length?`<div class="empty"><h3>Nothing matches these filters</h3><p class="muted" style="margin:0 auto 22px">Remove a filter or widen the price range.</p><a class="btn" href="#/shop?${keepBase(params)}">Clear filters</a></div>`:`<div class="pgrid">${shown.map(card).join('')}</div>`}
+    ${L.length>shown.length?`<div class="more"><span class="muted">You’ve viewed ${shown.length} of ${L.length} products</span><div class="bar"><span style="width:${shown.length/L.length*100}%"></span></div><button class="btn btn-line" data-more>Load more</button></div>`:''}
+   </div>
+  </div>
+ </div>
+ <div class="f-sheet-foot" id="sheetFoot"><a class="btn btn-line" href="#/shop?${keepBase(params)}" data-keepsheet>Clear${act.length?` (${act.length})`:''}</a><button class="btn" data-closefilters>Show ${L.length} result${L.length===1?'':'s'}</button></div>`;
+}
+function keepBase(params){const k=new URLSearchParams();['g','cat','type','q','sale','new'].forEach(x=>{if(params.get(x))k.set(x,params.get(x))});return k.toString()}
+function curParams(){return new URLSearchParams((location.hash.split('?')[1]||'').split('#')[0])}
+function setParams(mut){const p=curParams();mut(p);p.delete('n');keepScroll=true;keepSheet=$('#filters')?.classList.contains('open');location.hash='#/shop'+(p.toString()?'?'+p:'')}
+function toggleMulti(p,k,v){const a=(p.get(k)||'').split(',').filter(Boolean);const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);a.length?p.set(k,a.join(',')):p.delete(k)}
+
+/* ============================================================
+   PRODUCT DETAILS
+   ============================================================ */
+let PD=null;
+const VIEWS=[{l:'Front',t:''},{l:'Close-up',t:'transform:scale(1.55)'},{l:'Back',t:'transform:scaleX(-1)'}];
+function viewArt(p,ci,v){return art(p.type,p.colors[ci].hex).replace('class="p"',`class="p" style="${VIEWS[v].t}"`)}
+function reviewsFor(p){
+ const names=['Rohit','Meera','Arjun','Sana','Vikram','Divya','Imran','Leela'];const txt=['Wore it twice a week for two months and it still looks new.','Sizing was spot on with the fit finder.','Exactly as described. Arrived in two days.','Comfortable from the first use, no break-in needed.','Wish it came in more colours, but the quality is excellent.','Took it on a wet weekend in Coorg and it held up fine.'];
+ return Array.from({length:4},(_,i)=>{const h=(p.id*7+i*13);return {n:names[h%names.length]+' '+String.fromCharCode(65+h%20)+'.',r:i===3?4:5-(h%2),t:txt[h%txt.length],fit:['True to size','True to size','Runs small','True to size'][h%4],d:`${1+h%27} ${['Sep','Oct','Nov'][h%3]} 2026`}});
+}
+const starRow=(r)=>Array.from({length:5},(_,i)=>`<svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="${i<Math.round(r)?'#111':'#D4D4D4'}"/></svg>`).join('');
+function pageProduct(slug){
+ const p=bySlug(slug);if(!p)return notFound();
+ PD={pid:p.id,ci:0,si:p.sizes.length===1?0:null,qty:1,view:0};
+ S.recent=[p.id,...S.recent.filter(x=>x!==p.id)].slice(0,10);
+ const kit=PRODUCTS.filter(x=>x.id!==p.id&&x.cat!==p.cat&&x.acts.some(a=>p.acts.includes(a))).sort((a,b)=>b.rating-a.rating).slice(0,2);
+ const rec=S.recent.filter(x=>x!==p.id).map(P);
+ const sim=PRODUCTS.filter(x=>x.id!==p.id&&(x.cat===p.cat||x.acts[0]===p.acts[0])).slice(0,8);
+ const isShoe=p.sizeKey.startsWith('shoe'),isApp=['top','bottom','bra'].includes(p.sizeKey);
+ const f=flagFor(p),R=reviewsFor(p);
+ const bullets=[];
+ if(p.feats.includes('waterproof'))bullets.push('Waterproof and fully sealed against heavy rain');if(p.feats.includes('reflective'))bullets.push('Reflective details for low light');if(p.feats.includes('quickdry'))bullets.push('Quick-dry fabric that wicks sweat');if(p.feats.includes('gps'))bullets.push('Built-in dual-band GPS');if(p.feats.includes('insulated'))bullets.push('Insulated to hold warmth');if(p.feats.includes('recycled'))bullets.push('Made with recycled materials');if(p.cat==='gadgets')bullets.push('2-year warranty, swap at any store');
+ const fitPos=p.fit==='Runs small'?20:p.fit==='Runs large'?80:50;
+ return `<div class="wrap">
+  <div class="pdp">
+   <div class="gal">
+    <div class="thumbs" role="group" aria-label="Product views">${VIEWS.map((v,i)=>`<button data-view-i="${i}" aria-pressed="${i===0}" aria-label="${v.l}">${viewArt(p,0,i)}</button>`).join('')}</div>
+    <div class="stage" id="stage" role="img" aria-label="${esc(p.name)}, ${esc(p.colors[0].name)}">${viewArt(p,0,0)}
+     <span class="rating-chip">${starRow(p.rating).split('</svg>')[0]}</svg>${p.rating} · ${p.reviews} reviews</span>
+     <div class="g-nav"><button class="circ" data-gstep="-1" aria-label="Previous view">${icn('left')}</button><button class="circ" data-gstep="1" aria-label="Next view">${icn('right')}</button></div></div>
+   </div>
+   <div class="pdp-info">
+    ${f?`<div class="flag" style="${f[0]==='sale'?'color:var(--sale)':''}">${f[1]}</div>`:''}
+    <h1>${esc(p.name)}</h1>
+    <div class="cat">${esc(catLabel(p))}</div>
+    <div class="pdp-price"><span>${inr(p.price)}</span>${offPct(p)>=10?`<span class="mrp">${inr(p.mrp)}</span><span class="off">${offPct(p)}% off</span>`:''}</div>
+    <div class="tax">Incl. of taxes. Also includes all applicable duties.</div>
+
+    <div class="colrow" role="group" aria-label="Colour">${p.colors.map((c,i)=>`<button data-pcol="${i}" aria-pressed="${i===0}" aria-label="${esc(c.name)}" title="${esc(c.name)}">${art(p.type,c.hex)}</button>`).join('')}</div>
+    <div class="colname" id="colName">${esc(p.colors[0].name)}</div>
+
+    ${p.sizes.length>1?`<div class="size-head"><span>Select size</span>${isApp||isShoe?`<button class="tlink" data-sizeguide="${isShoe?(p.sizeKey==='shoeW'?'shoeW':'shoe'):'apparel'}">${icn('ruler')}Size guide</button>`:''}</div>
+     <div class="sizes" id="sizes" role="group" aria-label="Size">${p.sizes.map((s,i)=>`<button class="sz${p.stock[i]===0?' out':p.stock[i]<=2?' low':''}" data-psize="${i}" aria-pressed="false" aria-label="${esc(s)}${p.stock[i]===0?', sold out':p.stock[i]<=2?', few left':''}">${esc(s)}</button>`).join('')}</div>
+     <div class="sz-note" id="szNote"></div>
+     ${p.fit?`<div class="fit-line">${icn('ruler')}${p.fit==='True to size'?'Fits true to size.':p.fit+'. We recommend going one size up.'.replace('Runs large. We recommend going one size up.','Runs large. We recommend going one size down.')} <button class="tlink" data-sizeguide="${isShoe?(p.sizeKey==='shoeW'?'shoeW':'shoe'):'apparel'}" style="font-weight:500">Find your size</button></div>`:''}`
+    :`<div class="sz-note" style="margin-top:24px">${totalStock(p)?'In stock and ready to ship.':'Sold out.'}</div>`}
+
+    <div class="buybox"><button class="btn btn-lg btn-block" id="addBtn" data-padd>Add to bag</button><button class="btn btn-lg btn-line btn-block" data-wish="${p.id}" aria-pressed="${S.wish.includes(p.id)}">${S.wish.includes(p.id)?'Saved to favourites':'Favourite'} ${icn(S.wish.includes(p.id)?'heartf':'heart')}</button></div>
+
+    <div class="del"><b>${icn('truck')}Check delivery</b><form class="pin" data-pin><label class="sr-only" for="pinIn">Pincode</label><input id="pinIn" inputmode="numeric" maxlength="6" placeholder="Enter pincode"><button class="btn btn-sm">Check</button></form><div class="pin-out" id="pinOut">Free delivery on orders over ${inr(FREE_SHIP)}. Free returns within 30 days.</div></div>
+
+    <div class="desc"><p>${esc(p.blurb)}</p>${bullets.length?`<ul>${bullets.map(b=>`<li>${b}</li>`).join('')}</ul>`:''}</div>
+
+    <div class="acc">
+     <details><summary>Product details${icn('chev')}</summary><div class="ab"><table class="spec">${Object.entries({...p.specs,'Best for':p.acts.map(a=>ACTS[a]).join(', '),Brand:p.brand,'Style code':'RK-'+String(p.id).padStart(5,'0')}).map(([a,b])=>`<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')}</table></div></details>
+     ${p.fit?`<details><summary>Size & fit${icn('chev')}</summary><div class="ab"><div style="max-width:420px"><div class="fitbar"><span style="left:calc(${fitPos}% - 8px)"></span></div><div class="fitlbl"><span>Runs small</span><span>True to size</span><span>Runs large</span></div></div><p style="margin:16px 0 0">Based on ${p.reviews} reviews. <button class="tlink" data-sizeguide="${isShoe?(p.sizeKey==='shoeW'?'shoeW':'shoe'):'apparel'}">Open the size guide and fit finder</button></p></div></details>`:''}
+     <details><summary>Delivery & returns${icn('chev')}</summary><div class="ab"><p>Free delivery on orders over ${inr(FREE_SHIP)}, otherwise ₹99. Metro cities in 48 hours, everywhere else in 4–6 working days.</p><p style="margin:0">Return unworn items within 30 days. We pick up from your door for free.</p></div></details>
+     <details id="reviews"><summary><span>Reviews (${p.reviews})<span class="stars-in">${starRow(p.rating)}</span></span>${icn('chev')}</summary><div class="ab">
+      <div class="rv-sum"><div><div class="rv-big">${p.rating}</div><div class="muted">out of 5</div></div><div class="bars">${[5,4,3,2,1].map((s,i)=>{const w=[64,24,8,3,1][i];return `<div><span>${s}★</span><i><span style="width:${w}%"></span></i><span class="muted">${w}%</span></div>`}).join('')}</div></div>
+      ${R.map(r=>`<div class="revi"><div class="top"><span>${r.n}</span><span style="display:flex">${starRow(r.r)}</span></div><p style="margin:6px 0 4px">${r.t}</p><small>${r.d}${p.fit?' · Fit: '+r.fit:''} · Verified buyer</small></div>`).join('')}
+     </div></details>
+    </div>
+   </div>
+  </div>
+
+  ${kit.length?`<section class="kit"><h2 class="h-md">Complete the kit</h2><p class="muted" style="margin:6px 0 0">Buy them together and save 10%.</p>
+   <div class="kit-row">${[p,...kit].map((x,i)=>`<div class="kit-item"><div class="ka">${art(x.type,x.colors[0].hex)}</div><b style="font-weight:600">${esc(x.name)}</b><span class="muted">${inr(x.price)}</span><label><input type="checkbox" data-kit="${x.id}" checked ${i===0?'disabled':''}>${i===0?'This item':'Add to bundle'}</label></div>`).join('')}
+    <div class="kit-total" id="kitTotal"></div></div></section>`:''}
+
+  ${sim.length?railBlock('simRail','You might also like',sim.map(card).join('')).replace('<section class="sec"><div class="wrap">','<section class="sec" style="padding-top:0"><div>'):''}
+  ${rec.length?railBlock('recRail','Recently viewed',rec.map(card).join('')).replace('<section class="sec"><div class="wrap">','<section class="sec" style="padding-top:0"><div>'):''}
+ </div>`;
+}
+function afterProduct(p){renderKit();renderSticky(p);
+ const check=()=>{const btn=$('#addBtn'),sb=$('#stickyBuy');if(!btn)return;const show=btn.getBoundingClientRect().bottom<0;sb.classList.toggle('show',show);sb.setAttribute('aria-hidden',String(!show))};
+ window.addEventListener('scroll',check,{passive:true});pageObservers.push({disconnect:()=>window.removeEventListener('scroll',check)});check();
+}
+function renderSticky(p){const c=p.colors[PD.ci];$('#stickyBuy').innerHTML=`<div class="wrap"><span class="mini">${art(p.type,c.hex)}</span><div class="nm"><b>${esc(p.name)}</b><small>${esc(c.name)}${PD.si!=null&&p.sizes.length>1?' · '+esc(p.sizes[PD.si]):''} · ${inr(p.price)}</small></div><button class="btn" data-padd>${PD.si==null&&p.sizes.length>1?'Select size':'Add to bag'}</button></div>`}
+function renderKit(){const el=$('#kitTotal');if(!el)return;const ids=$$('[data-kit]').filter(i=>i.checked).map(i=>+i.dataset.kit);const sum=ids.reduce((a,id)=>a+P(id).price,0);const disc=ids.length>1?sum*.1:0;
+ el.innerHTML=`<span class="muted">${ids.length} item${ids.length>1?'s':''}</span>${disc?`<span class="mrp">${inr(sum)}</span>`:''}<span class="big">${inr(sum-disc)}</span>${disc?`<span class="save">You save ${inr(disc)}</span>`:'<span class="muted">Add one more item to save 10%</span>'}<button class="btn btn-block" style="margin-top:10px" data-addkit="${ids.join(',')}">Add ${ids.length} to bag</button>`}
+function setView(i){const p=P(PD.pid);PD.view=(i+VIEWS.length)%VIEWS.length;$('#stage svg.p').outerHTML=viewArt(p,PD.ci,PD.view);$('#stage').classList.remove('zoom');$$('[data-view-i]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.viewI===PD.view))}
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+function pageAbout(){
+ const shell=P(4);
+ return `<section class="ab-hero"><div class="wrap"><h1 class="display h-xl">We test it so you don’t have to</h1>
+  <p>RAWKIT started in 2019 with a box of rain jackets that leaked on the first trek of the season. We sent them back, bought five more brands, wore all of them through a Konkan monsoon and kept the one that worked. That is still how we decide what goes on sale.</p></div></section>
+ <section class="ab-band">${art(shell.type,shell.colors[0].hex)}</section>
+ <section class="sec"><div class="wrap"><div class="nums">${[['1,200 km','walked and run in test kit last year'],['4 in 10','products we try make it to the shelf'],['11','stores, from Leh to Kochi'],['2.1 lakh','orders delivered in 2026']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div></div></section>
+ <section class="sec" id="rules"><div class="wrap"><h2 class="h-md" style="margin-bottom:8px">Four rules for every product</h2><p class="muted" style="margin-bottom:24px">If a product fails one, it doesn’t get listed.</p>
+  <div class="rules">${[['It survives a monsoon','Every jacket, shoe and pack is worn in real rain for at least two weeks.'],['The size chart is honest','We measure every size ourselves and say so when something runs small or large.'],['Spares exist','Gadgets need straps, batteries or lenses we can stock for two years.'],['Someone on the team uses it','We don’t list anything none of us would buy with our own money.']].map(([h,t])=>`<div class="rule"><h3>${h}</h3><p>${t}</p></div>`).join('')}</div></div></section>
+ <section class="sec"><div class="wrap tl-grid"><div><h2 class="h-md">How we got here</h2><p class="muted" style="margin-top:10px">From a stall at a Pune trail race to eleven stores.</p></div>
+  <div class="timeline">${[['2019','A stall at the Sinhagad trail race','We sold out of the one rain jacket that passed our test, then went looking for more brands that would.'],['2021','First store, in Bengaluru','Opened next to a running club so members could try shoes on a real track.'],['2023','Gadgets join the range','GPS watches, headlamps and bike lights, each with a two-year swap warranty.'],['2025','Fit finder launches','Returns for the wrong size fell by a third in six months.'],['2026','Eleven stores','Leh, Manali, Dehradun, Delhi, Mumbai, Pune, Goa, Bengaluru, Hyderabad, Chennai and Kochi.']].map(([y,h,t])=>`<div class="tl"><div class="yr">${y}</div><div><h3>${h}</h3><p>${t}</p></div></div>`).join('')}</div></div></section>
+ <section class="sec" id="team"><div class="wrap"><h2 class="h-md" style="margin-bottom:24px">The people who test your kit</h2>
+  <div class="team">${[['Nisha Rao','Head of testing','trailshoe','#E2542B'],['Aditya Menon','Gadgets buyer','watch','#1C1C1C'],['Tenzin Dorjee','Outdoor lead, Leh','tent','#2E6B4F'],['Priya Iyer','Fit and sizing','tee','#2F4BD8']].map(([n,r,t,c])=>`<div class="mate"><div class="face">${art(t,c)}</div><b>${n}</b><span>${r}</span></div>`).join('')}</div></div></section>
+ <section class="sec" id="stores"><div class="wrap"><h2 class="h-md" style="margin-bottom:8px">Visit a store</h2><p class="muted" style="margin-bottom:24px">Every store has a treadmill for gait checks and a rain booth for jackets.</p>
+  <div class="stores">${[['Bengaluru','Indiranagar, 100 Feet Road','Open today, 10am–10pm'],['Mumbai','Bandra West, Linking Road','Open today, 11am–10pm'],['Leh','Main Bazaar','Open May to October, 9am–8pm']].map(([c,a,h])=>`<div class="store"><h3>${c}</h3><p>${a}</p><span class="open">${h}</span></div>`).join('')}</div></div></section>
+ <section class="member" id="delivery"><div class="wrap"><h2 class="display h-lg">Delivery and returns</h2><p class="lead" style="margin:16px auto 24px">Free delivery over ${inr(FREE_SHIP)}. Metro cities in 48 hours. 30 days to return anything unworn, with free pickup.</p><a class="btn" href="#/shop">Start shopping</a></div></section>`;
+}
+function notFound(){return `<div class="wrap"><div class="empty" style="padding:120px 20px"><h3>We can’t find that page</h3><p class="muted" style="margin:0 auto 22px">The link may be out of date.</p><a class="btn" href="#/shop">Go to the shop</a></div></div>`}
+
+/* ============================================================
+   BAG
+   ============================================================ */
+let addedT;
+function addToCart(pid,ci,si,qty=1,bundle=null,silent){
+ const p=P(pid);const ex=S.cart.find(l=>l.pid===pid&&l.ci===ci&&l.si===si&&l.bundle===bundle);
+ if(ex)ex.qty=Math.min(10,ex.qty+qty);else S.cart.push({pid,ci,si,qty,bundle});
+ renderCart();if(!silent)showAdded(p,ci,si);
+}
+function showAdded(p,ci,si){
+ const T=totals();const el=$('#added');
+ el.innerHTML=`<div class="ah">${icn('check',2.4)}Added to bag</div><div class="ai"><span class="ca">${art(p.type,p.colors[ci].hex)}</span><div><b style="font-weight:600">${esc(p.name)}</b><div class="muted">${esc(catLabel(p))}</div><div class="muted">${esc(p.colors[ci].name)}${p.sizes.length>1?' · Size '+esc(p.sizes[si]):''}</div><div style="font-weight:600;margin-top:4px">${inr(p.price)}</div></div></div><div class="btns"><button class="btn btn-line" data-openbag>View bag (${T.n})</button><button class="btn" data-checkout>Checkout</button></div>`;
+ el.classList.add('show');clearTimeout(addedT);addedT=setTimeout(()=>el.classList.remove('show'),5000);
+}
+function totals(){let sub=0,mrp=0,bund=0,n=0;S.cart.forEach(l=>{const p=P(l.pid);sub+=p.price*l.qty;mrp+=p.mrp*l.qty;if(l.bundle)bund+=p.price*l.qty*.1;n+=l.qty});
+ const cpn=S.coupon==='RAW10'?(sub-bund)*.1:0;const ship=n&&sub-bund-cpn<FREE_SHIP?99:0;return {sub,mrp,bund,cpn,ship,total:sub-bund-cpn+ship,n}}
+function renderCart(){
+ const T=totals();const c=$('#cartCount');c.textContent=T.n;c.dataset.n=T.n;$('#bagN').textContent=T.n?`(${T.n})`:'';
+ const body=$('#cartBody'),foot=$('#cartFoot');
+ if(!S.cart.length){body.innerHTML=`<div class="empty" style="padding:60px 0"><h3>Your bag is empty</h3><p class="muted" style="margin:0 auto 22px">Things you add will show up here.</p><a class="btn" href="#/shop?new=1" data-close>Shop new arrivals</a></div>`;foot.innerHTML='';return}
+ const left=Math.max(0,FREE_SHIP-(T.sub-T.bund-T.cpn));
+ const ups=PRODUCTS.filter(p=>p.price<=1500&&!S.cart.some(l=>l.pid===p.id)).slice(0,2);
+ body.innerHTML=`<div class="ship-msg">${left?`Add ${inr(left)} more to get free delivery.`:'You’ve got free delivery.'}<div class="ship-bar"><span style="width:${Math.min(100,(T.sub-T.bund-T.cpn)/FREE_SHIP*100)}%"></span></div></div>`
+ +S.cart.map((l,i)=>{const p=P(l.pid),col=p.colors[l.ci];return `<div class="cl"><a class="ca" href="#/p/${p.slug}" data-close>${art(p.type,col.hex)}</a><div><div class="top"><a href="#/p/${p.slug}" data-close>${esc(p.name)}</a><span>${inr(p.price*l.qty*(l.bundle?.9:1))}</span></div><div class="meta">${esc(catLabel(p))}</div><div class="meta">${esc(col.name)}${p.sizes.length>1?' · Size '+esc(p.sizes[l.si]):''}${l.bundle?' · Bundle, 10% off':''}</div>
+  <div class="row"><div class="qty"><button data-cq="${i}" data-d="-1" aria-label="${l.qty===1?'Remove':'Decrease quantity'}">${l.qty===1?icn('x',1.8).replace('class="i"','class="i" style="width:18px;height:18px"'):'−'}</button><span aria-live="polite">${l.qty}</span><button data-cq="${i}" data-d="1" aria-label="Increase quantity">+</button></div><div class="acts"><button data-later="${i}">Move to favourites</button></div></div></div></div>`}).join('')
+ +(ups.length?`<div class="ups"><h4>Add these before you go</h4>${ups.map(p=>`<div class="u"><span class="ca">${art(p.type,p.colors[0].hex)}</span><div><b style="font-weight:600;display:block">${esc(p.name)}</b><span class="muted">${inr(p.price)}</span></div><button class="btn btn-sm btn-line" data-qv="${p.id}">Add</button></div>`).join('')}</div>`:'');
+ foot.innerHTML=`<form class="coupon" data-coupon><label class="sr-only" for="cpn">Promo code</label><input id="cpn" placeholder="Promo code (try RAW10)" value="${S.coupon||''}"><button class="btn btn-sm btn-line" style="min-height:44px">${S.coupon?'Remove':'Apply'}</button></form>
+  <div class="sum"><span>Subtotal</span><span>${inr(T.sub)}</span></div>
+  ${T.bund?`<div class="sum" style="color:var(--ok)"><span>Bundle saving</span><span>−${inr(T.bund)}</span></div>`:''}${T.cpn?`<div class="sum" style="color:var(--ok)"><span>RAW10</span><span>−${inr(T.cpn)}</span></div>`:''}
+  <div class="sum"><span>Delivery</span><span>${T.ship?inr(T.ship):'Free'}</span></div>
+  <div class="sum tot"><span>Total</span><span>${inr(T.total)}</span></div>
+  <button class="btn btn-lg btn-block" style="margin-top:14px" data-checkout>Checkout</button>`;
+}
+
+/* ============================================================
+   MODALS
+   ============================================================ */
+let lastFocus=null;
+function modal(title,html,wide){closeModal();const w=document.createElement('div');w.className='modal-wrap';w.id='modalWrap';
+ w.innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" style="${wide?'width:min(1080px,100%)':''}"><div class="modal-h"><h3 id="mTitle">${title}</h3><button class="icon-btn" data-mclose aria-label="Close">${icn('x')}</button></div><div class="modal-b">${html}</div></div>`;
+ document.body.appendChild(w);lastFocus=document.activeElement;setTimeout(()=>$('.modal [data-mclose]')?.focus(),30);}
+function closeModal(){const m=$('#modalWrap');if(m){m.remove();lastFocus?.focus?.()}}
+let QV=null;
+function quickView(pid){
+ const p=P(pid);QV={pid,ci:0,si:p.sizes.length===1?0:null};
+ modal(esc(p.name),`<div class="qv-grid"><div class="qv-art" id="qvArt">${art(p.type,p.colors[0].hex)}</div>
+  <div><div class="muted">${esc(catLabel(p))}</div><div class="pdp-price" style="margin:8px 0 18px"><span>${inr(p.price)}</span>${offPct(p)>=10?`<span class="mrp">${inr(p.mrp)}</span>`:''}</div>
+   <div class="colrow" style="margin:0 0 6px">${p.colors.map((c,i)=>`<button data-qcol="${i}" aria-pressed="${i===0}" aria-label="${esc(c.name)}" style="width:56px;height:56px">${art(p.type,c.hex)}</button>`).join('')}</div>
+   ${p.sizes.length>1?`<div class="size-head" style="margin-top:18px"><span>Select size</span></div><div class="sizes" id="qvSizes">${p.sizes.map((s,i)=>`<button class="sz${p.stock[i]===0?' out':p.stock[i]<=2?' low':''}" data-qsize="${i}" aria-pressed="false">${esc(s)}</button>`).join('')}</div><div class="sz-note" id="qvNote"></div>`:''}
+   <div class="buybox"><button class="btn btn-lg btn-block" data-qadd>Add to bag</button><a class="tlink" style="text-align:center" href="#/p/${p.slug}" data-mclose>View full details</a></div></div></div>`);
+}
+const GUIDE={
+ apparel:{head:['Size','Chest (cm)','Waist (cm)','Hip (cm)'],rows:[['XS','81–86','66–71','84–89'],['S','86–94','71–79','89–97'],['M','94–102','79–87','97–105'],['L','102–110','87–95','105–113'],['XL','110–118','95–103','113–121'],['XXL','118–126','103–111','121–129']]},
+ shoe:{head:['UK','EU','US','Foot length (cm)'],rows:[['UK 6','40','7','24.5'],['UK 7','41','8','25.4'],['UK 8','42','9','26.2'],['UK 9','43','10','27.1'],['UK 10','44.5','11','27.9'],['UK 11','46','12','28.8']]},
+ shoeW:{head:['UK','EU','US','Foot length (cm)'],rows:[['UK 3','36','5','22.0'],['UK 4','37','6','22.9'],['UK 5','38','7','23.7'],['UK 6','39','8','24.5'],['UK 7','40','9','25.4'],['UK 8','41','10','26.2']]}
+};
+function sizeGuide(kind){
+ const g=GUIDE[kind]||GUIDE.apparel,shoe=kind!=='apparel';
+ modal('Size guide',`<h4 class="h-sm" style="margin:4px 0 6px">Find your size</h4><p class="muted">${shoe?'Measure from your heel to your longest toe while standing.':'Tell us a little about you and we’ll highlight the best size in the chart.'}</p>
+  <form id="fitForm" class="fit-form" data-kind="${kind}">${shoe?`<div class="field"><label for="ffLen">Foot length (cm)</label><input id="ffLen" type="number" step="0.1" min="20" max="31" required placeholder="26.0"></div><div class="field"><label for="ffW">Foot width</label><select id="ffW"><option value="0">Regular</option><option value="1">Wide</option></select></div><span></span>`
+  :`<div class="field"><label for="ffH">Height (cm)</label><input id="ffH" type="number" min="140" max="210" required placeholder="172"></div><div class="field"><label for="ffKg">Weight (kg)</label><input id="ffKg" type="number" min="35" max="160" required placeholder="68"></div><div class="field"><label for="ffP">Preferred fit</label><select id="ffP"><option value="0">Regular</option><option value="-1">Snug</option><option value="1">Relaxed</option></select></div>`}
+  <button class="btn">Find my size</button></form>
+  <div class="fit-out" id="fitOut" aria-live="polite"></div>
+  <div style="overflow-x:auto;margin-top:22px"><table class="sg-table" id="sgTable"><tr>${g.head.map(h=>`<th>${h}</th>`).join('')}</tr>${g.rows.map(r=>`<tr data-size="${r[0]}">${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`);
+}
+function fitCalc(form){
+ const kind=form.dataset.kind,g=GUIDE[kind]||GUIDE.apparel;let idx;
+ const p=PD&&location.hash.includes('/p/')?P(PD.pid):null;const runs=p&&p.fit==='Runs small'?1:p&&p.fit==='Runs large'?-1:0;
+ if(kind==='apparel'){const h=+$('#ffH').value,kg=+$('#ffKg').value;if(!h||!kg)return;const score=kg+(h-170)*.45;idx=[54,63,73,84,95].findIndex(t=>score<t);if(idx<0)idx=5;idx+=(+$('#ffP').value)+runs}
+ else{const len=+$('#ffLen').value;if(!len)return;idx=g.rows.findIndex(r=>len<=+r[3]+.2);if(idx<0)idx=g.rows.length-1;idx+=(+$('#ffW').value)+(runs>0?1:0)}
+ idx=Math.max(0,Math.min(g.rows.length-1,idx));const size=g.rows[idx][0];
+ $$('#sgTable tr').forEach(tr=>tr.classList.toggle('hit',tr.dataset.size===size));
+ const out=$('#fitOut');out.classList.add('show');const canPick=p&&p.sizes.includes(size);
+ out.innerHTML=`<span>We recommend <b>${size}</b>${runs&&p?`. This style ${p.fit.toLowerCase()}, so we adjusted for it.`:'.'}</span>${canPick?`<button class="btn btn-sm" data-pickfit="${esc(size)}">Select ${size}</button>`:''}`;
+}
+function savedModal(){
+ const L=S.wish.map(P);
+ modal('Favourites',L.length?`<div class="pgrid four">${L.map(card).join('')}</div>`:`<div class="empty" style="padding:40px 0"><h3>No favourites yet</h3><p class="muted" style="margin:0 auto">Tap the heart on any product to save it here.</p></div>`,true);
+}
+
+/* ============================================================
+   SEARCH
+   ============================================================ */
+let sgI=-1;
+function suggest(q,box){
+ q=q.trim();if(q.length<2){box.classList.remove('open');return}
+ const res=filterList(new URLSearchParams({q})).slice(0,5);
+ const terms=[...Object.entries(ACTS).filter(([,v])=>v.toLowerCase().startsWith(q.toLowerCase())).map(([k,v])=>[v,'act='+k]),...Object.entries(TYPE_LABEL).filter(([,v])=>v.toLowerCase().includes(q.toLowerCase())).map(([k,v])=>[v,'type='+k])].slice(0,4);
+ sgI=-1;
+ box.innerHTML=(terms.length?'<h6>Popular searches</h6>'+terms.map(([l,qs])=>`<a class="sg" href="#/shop?${qs}" style="grid-template-columns:1fr"><b>${l}</b></a>`).join(''):'')
+  +(res.length?'<h6>Products</h6>'+res.map(p=>`<a class="sg" href="#/p/${p.slug}"><span class="mini">${art(p.type,p.colors[0].hex)}</span><span><b>${esc(p.name)}</b><small>${esc(catLabel(p))}</small></span><b>${inr(p.price)}</b></a>`).join('')+`<a class="sg" href="#/shop?q=${encodeURIComponent(q)}" style="grid-template-columns:1fr"><b class="tlink">See all results</b></a>`:`<div style="padding:14px 10px" class="muted">No results for “${esc(q)}”. Try a sport, like “hiking”, or a product, like “headlamp”.</div>`);
+ box.classList.add('open');
+}
+
+/* ============================================================
+   ROUTER
+   ============================================================ */
+const app=$('#app');let keepScroll=false,lastSeg=null,pageObservers=[];
+function route(){
+ pageObservers.forEach(o=>o.disconnect());pageObservers=[];$('#stickyBuy').classList.remove('show');$('#stickyBuy').innerHTML='';
+ const raw=location.hash.slice(1)||'/';const [pathq,anchor]=raw.split('#');
+ if(!pathq.startsWith('/'))return;
+ const [path,qs]=pathq.slice(1).split('?');const [seg,arg]=path.split('/');const params=new URLSearchParams(qs||'');
+ let html;
+ switch(seg){case '':html=pageHome();break;case 'shop':html=pageShop(params);break;case 'p':html=pageProduct(arg);break;case 'about':html=pageAbout();break;default:html=notFound()}
+ const reopen=keepSheet;keepSheet=false;
+ closeAll();closeMega();closeModal();$$('.suggest').forEach(s=>s.classList.remove('open'));
+ app.innerHTML=html;
+ if(!(keepScroll&&seg===lastSeg))window.scrollTo(0,0);
+ keepScroll=false;lastSeg=seg;
+ if(seg==='p'){const p=bySlug(arg);if(p)afterProduct(p)}
+ if(seg==='shop'&&reopen)openFilters();
+ document.title=({'':'RAWKIT — Sportswear, outdoor gear and gadgets',shop:listTitle(params)+' · RAWKIT',p:(bySlug(arg)?.name||'Product')+' · RAWKIT',about:'About us · RAWKIT'}[seg]||'RAWKIT');
+ if(anchor)setTimeout(()=>document.getElementById(anchor)?.scrollIntoView({behavior:'smooth'}),60);
+}
+
+/* ============================================================
+   DRAWERS, TOASTS
+   ============================================================ */
+function openDrawer(id){closeAll();const el=$('#'+id);el.classList.add('open');el.setAttribute('aria-hidden','false');$('#scrim').classList.add('open');$('#added').classList.remove('show');if(id==='mnav'){renderMnav();$('#menuBtn').setAttribute('aria-expanded','true')}document.documentElement.style.overflow='hidden';setTimeout(()=>el.querySelector('button,a')?.focus(),60)}
+function openFilters(){$('#filters')?.classList.add('open');$('#sheetFoot')?.classList.add('show');document.documentElement.style.overflow='hidden'}
+function closeAll(){['cart','mnav'].forEach(id=>{const e=$('#'+id);e.classList.remove('open');e.setAttribute('aria-hidden','true')});$('#filters')?.classList.remove('open');$('#sheetFoot')?.classList.remove('show');$('#scrim').classList.remove('open');$('#menuBtn').setAttribute('aria-expanded','false');document.documentElement.style.overflow=''}
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;$('#toasts').appendChild(t);setTimeout(()=>t.remove(),2800)}
+
+/* ============================================================
+   EVENTS
+   ============================================================ */
+function sizeNote(p,si,el){if(!el)return;el.classList.remove('err');if(si==null){el.textContent='';return}const n=p.stock[si];el.innerHTML=n===0?`${esc(p.sizes[si])} is sold out. <button class="tlink" data-notify="${p.id}">Notify me when it’s back</button>`:n<=2?`Only ${n} left in ${esc(p.sizes[si])}.`:`${esc(p.sizes[si])} is in stock.`}
+function wishToggle(id){S.wish=S.wish.includes(id)?S.wish.filter(x=>x!==id):[...S.wish,id];const w=$('#wishCount');w.textContent=S.wish.length;w.dataset.n=S.wish.length;const on=S.wish.includes(id);
+ $$(`[data-wish="${id}"]`).forEach(b=>{b.setAttribute('aria-pressed',on);b.innerHTML=b.classList.contains('fav')?icn(on?'heartf':'heart'):`${on?'Saved to favourites':'Favourite'} ${icn(on?'heartf':'heart')}`});
+ toast(on?'Added to favourites':'Removed from favourites');}
+
+document.addEventListener('click',e=>{
+ const t=e.target,c=s=>t.closest(s);let el;
+ if((el=c('[data-mega]'))){megaOpen===el.dataset.mega?closeMega():openMega(el.dataset.mega);return}
+ if(!c('#mega')&&!c('#nav'))closeMega();
+ if(!c('.search'))$$('.suggest').forEach(s=>s.classList.remove('open'));
+ if(!c('#added')&&!c('[data-padd]')&&!c('[data-qadd]'))$('#added').classList.remove('show');
+ if(c('#menuBtn')){openDrawer('mnav');return}
+ if(c('#cartBtn')||c('[data-openbag]')){renderCart();openDrawer('cart');return}
+ if(c('#wishBtn')){savedModal();return}
+ if(c('#scrim')){closeAll();return}
+ if((el=c('[data-msub]'))){$('#mRoot').classList.add('away');$('#m-'+el.dataset.msub).classList.add('on');return}
+ if(c('[data-mback]')){$$('.mpanel.sub').forEach(x=>x.classList.remove('on'));$('#mRoot').classList.remove('away');return}
+ if((el=c('[data-close]'))){closeAll();if(el.tagName!=='A')return}
+ if((el=c('[data-mclose]'))||t.id==='modalWrap'){closeModal();if(!el||el.tagName!=='A')return}
+ if((el=c('[data-scrollto]'))){e.preventDefault();document.getElementById(el.dataset.scrollto)?.scrollIntoView({behavior:'smooth'});return}
+ if((el=c('[data-rail]'))){const r=$('#'+el.dataset.rail);r.scrollBy({left:r.clientWidth*.9*(+el.dataset.dir),behavior:'smooth'});return}
+
+ const cd=c('[data-card]');
+ if(cd&&(el=c('[data-sw]'))){const p=P(+cd.dataset.card),i=+el.dataset.sw;cd.dataset.ci=i;cd.querySelector('.art svg.p').outerHTML=art(p.type,p.colors[i].hex);$$('[data-sw]',cd).forEach(b=>{const on=+b.dataset.sw===i;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});return}
+ if((el=c('[data-wish]'))){e.preventDefault();wishToggle(+el.dataset.wish);return}
+ if((el=c('[data-qv]'))){e.preventDefault();quickView(+el.dataset.qv);return}
+
+ if((el=c('[data-fd]'))){const k=el.dataset.fd,v=el.dataset.v;FINDER[k]=FINDER[k]==v?null:v;$$(`[data-fd="${k}"]`).forEach(b=>b.setAttribute('aria-pressed',FINDER[k]==b.dataset.v));$('#finderOut').innerHTML=finderResults();return}
+ if((el=c('[data-addkit]'))){const ids=el.dataset.addkit.split(',').map(Number);const bid=ids.length>1?'k'+Date.now():null;ids.forEach(id=>{const p=P(id);let si=p.sizes.length===1?0:(PD&&PD.pid===id?PD.si:null);if(si==null)si=p.stock.findIndex(x=>x>0);addToCart(id,PD&&PD.pid===id?PD.ci:0,si,1,bid,true)});renderCart();openDrawer('cart');toast(`${ids.length} items added${bid?', 10% off applied':''}. Check sizes in your bag.`);return}
+
+ if((el=c('[data-unf]'))){const k=el.dataset.unf,v=el.dataset.v;setParams(p=>{if(k==='price'){p.delete('min');p.delete('max')}else if(!v)p.delete(k);else toggleMulti(p,k,v)});return}
+ if((el=c('[data-fsize]'))){setParams(p=>toggleMulti(p,'size',el.dataset.fsize));return}
+ if((el=c('[data-fcolor]'))){setParams(p=>toggleMulti(p,'color',el.dataset.fcolor));return}
+ if((el=c('[data-prange]'))){const [a,b]=el.dataset.prange.split('-');setParams(p=>{+a?p.set('min',a):p.delete('min');+b?p.set('max',b):p.delete('max')});return}
+ if(c('[data-pricego]')){setParams(p=>{const a=$('#pmin').value,b=$('#pmax').value;a?p.set('min',a):p.delete('min');b?p.set('max',b):p.delete('max')});return}
+ if(c('[data-hidefilters]')){filtersHidden=!filtersHidden;$('.shop').classList.toggle('nofilters',filtersHidden);c('[data-hidefilters]').innerHTML=`${filtersHidden?'Show filters':'Hide filters'} ${icn('sliders')}`;return}
+ if(c('[data-more]')){const p=curParams();p.set('n',(+(p.get('n')||1))+1);keepScroll=true;location.hash='#/shop?'+p;return}
+ if(c('[data-openfilters]')){openFilters();return}
+ if(c('[data-closefilters]')){closeAll();return}
+ if(c('[data-keepsheet]'))keepSheet=true;
+
+ if(PD&&(el=c('[data-pcol]'))){const p=P(PD.pid),i=+el.dataset.pcol;PD.ci=i;$('#colName').textContent=p.colors[i].name;$$('[data-pcol]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.pcol===i));$$('[data-view-i]').forEach(b=>b.innerHTML=viewArt(p,i,+b.dataset.viewI));setView(PD.view);renderSticky(p);return}
+ if(PD&&(el=c('[data-psize]'))){const p=P(PD.pid),i=+el.dataset.psize;PD.si=i;$('#sizes').classList.remove('err');$$('[data-psize]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.psize===i));sizeNote(p,i,$('#szNote'));$('#addBtn').textContent=p.stock[i]===0?'Notify me when it’s back':'Add to bag';renderSticky(p);return}
+ if(PD&&c('[data-padd]')){const p=P(PD.pid);if(PD.si==null){$('#sizes').classList.add('err');const n=$('#szNote');n.textContent='Please select a size.';n.classList.add('err');$('#sizes').scrollIntoView({behavior:'smooth',block:'center'});return}
+  if(p.stock[PD.si]===0){toast(`We’ll email you when ${p.sizes[PD.si]} is back`);return}
+  addToCart(p.id,PD.ci,PD.si,1);return}
+ if((el=c('[data-gstep]'))){setView(PD.view+(+el.dataset.gstep));return}
+ if(c('#stage')){c('#stage').classList.toggle('zoom');return}
+ if((el=c('[data-view-i]'))){setView(+el.dataset.viewI);return}
+ if(c('[data-notify]')){toast('We’ll email you when it’s back in stock');return}
+ if((el=c('[data-sizeguide]'))){e.preventDefault();sizeGuide(el.dataset.sizeguide);return}
+ if((el=c('[data-pickfit]'))){const p=P(PD.pid),i=p.sizes.indexOf(el.dataset.pickfit);closeModal();$(`[data-psize="${i}"]`)?.click();return}
+
+ if(QV&&(el=c('[data-qcol]'))){const p=P(QV.pid),i=+el.dataset.qcol;QV.ci=i;$('#qvArt').innerHTML=art(p.type,p.colors[i].hex);$$('[data-qcol]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.qcol===i));return}
+ if(QV&&(el=c('[data-qsize]'))){const p=P(QV.pid),i=+el.dataset.qsize;QV.si=i;$('#qvSizes').classList.remove('err');$$('[data-qsize]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.qsize===i));sizeNote(p,i,$('#qvNote'));return}
+ if(QV&&c('[data-qadd]')){const p=P(QV.pid);if(QV.si==null){$('#qvSizes').classList.add('err');const n=$('#qvNote');n.textContent='Please select a size.';n.classList.add('err');return}if(p.stock[QV.si]===0){toast(`We’ll email you when ${p.sizes[QV.si]} is back`);return}closeModal();addToCart(p.id,QV.ci,QV.si,1);return}
+
+ if((el=c('[data-cq]'))){const i=+el.dataset.cq,l=S.cart[i];l.qty+=(+el.dataset.d);if(l.qty<1){S.cart.splice(i,1);toast(P(l.pid).name+' removed')}else l.qty=Math.min(10,l.qty);renderCart();return}
+ if((el=c('[data-later]'))){const l=S.cart.splice(+el.dataset.later,1)[0];if(!S.wish.includes(l.pid))wishToggle(l.pid);renderCart();return}
+ if(c('[data-checkout]')){toast('In the live store this opens the Zoho Commerce checkout');return}
+});
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.matches('[data-f]')){setParams(p=>toggleMulti(p,t.dataset.f,t.value));return}
+ if(t.matches('[data-frating]')){setParams(p=>p.set('rating',t.dataset.frating));return}
+ if(t.matches('[data-fstock]')){setParams(p=>t.checked?p.set('stock','1'):p.delete('stock'));return}
+ if(t.id==='sortSel'){setParams(p=>p.set('sort',t.value));return}
+ if(t.matches('[data-kit]')){renderKit();return}
+});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='q')suggest(t.value,$('#suggest'));if(t.id==='qm')suggest(t.value,$('#suggestM'))});
+document.addEventListener('submit',e=>{
+ const f=e.target;e.preventDefault();
+ if(f.id==='searchForm'||f.id==='searchFormM'){const q=f.querySelector('input').value.trim();$$('.suggest').forEach(s=>s.classList.remove('open'));f.querySelector('input').blur();location.hash='#/shop'+(q?'?q='+encodeURIComponent(q):'');return}
+ if(f.id==='fitForm'){fitCalc(f);return}
+ if(f.matches('[data-pin]')){const v=$('#pinIn').value.trim(),out=$('#pinOut');if(!/^[1-9]\d{5}$/.test(v)){out.innerHTML='<span style="color:var(--sale)">Enter a 6-digit pincode, for example 560038.</span>';return}
+  const metro=['11','40','50','56','60','70','41'].includes(v.slice(0,2));const d=new Date();d.setDate(d.getDate()+(metro?2:5));const p=P(PD.pid);
+  out.innerHTML=`Arrives by <b>${d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})}</b> to ${v}.<br>${p.price<10000?'Cash on delivery available.':'Prepaid only on orders over ₹10,000.'}`;return}
+ if(f.matches('[data-coupon]')){if(S.coupon){S.coupon=null;renderCart();return}const v=$('#cpn').value.trim().toUpperCase();if(v==='RAW10'){S.coupon='RAW10';renderCart();toast('RAW10 applied: 10% off')}else toast(v?`${v} isn’t a valid code`:'Enter a promo code');return}
+ if(f.matches('[data-news]')){toast('You’re signed up. The first email arrives Wednesday night.');f.reset();return}
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){closeModal();closeAll();closeMega();$$('.suggest').forEach(s=>s.classList.remove('open'));$('#added').classList.remove('show')}
+ if(e.target.id==='q'||e.target.id==='qm'){const box=e.target.id==='q'?$('#suggest'):$('#suggestM');const it=$$('.sg',box);if(!it.length)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sgI=(sgI+(e.key==='ArrowDown'?1:-1)+it.length)%it.length;it.forEach((x,i)=>x.classList.toggle('act',i===sgI))}if(e.key==='Enter'&&sgI>=0){e.preventDefault();location.hash=it[sgI].getAttribute('href');box.classList.remove('open')}}
+ if(e.key==='Tab'&&$('#modalWrap')){const f=$$('#modalWrap button,#modalWrap a,#modalWrap input,#modalWrap select').filter(x=>!x.disabled);if(!f.length)return;if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&document.activeElement===f[f.length-1]){e.preventDefault();f[0].focus()}}
+});
+const hoverOK=matchMedia('(hover:hover) and (min-width:1025px)');let megaT;
+document.addEventListener('mouseover',e=>{if(!hoverOK.matches)return;const b=e.target.closest('[data-mega]');if(b){clearTimeout(megaT);megaT=setTimeout(()=>openMega(b.dataset.mega),110)}});
+$('#hdr').addEventListener('mouseleave',()=>{if(hoverOK.matches){clearTimeout(megaT);closeMega()}});
+/* header hides on scroll down, returns on scroll up */
+let lastY=0;window.addEventListener('scroll',()=>{const y=scrollY,h=$('#hdr');if(megaOpen||$('.suggest.open')){lastY=y;return}h.classList.toggle('hide',y>lastY&&y>240);lastY=y},{passive:true});
+
+/* ---------- init ---------- */
+$$('[data-ic]').forEach(el=>el.insertAdjacentHTML('afterbegin',icn(el.dataset.ic)));
+const PROMOS=['Free delivery on orders over ₹2,999. <a href="#/shop?new=1">Shop new arrivals</a>','Use <b>RAW10</b> for 10% off your first order','30-day returns with free pickup from your door'];
+let pi=0;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{const s=$('#promoText');s.style.opacity=0;setTimeout(()=>{pi=(pi+1)%PROMOS.length;s.innerHTML=PROMOS[pi];s.style.opacity=1},400)},6000);
+$('#yr').textContent=new Date().getFullYear();
+renderNav();renderCart();
+window.addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
